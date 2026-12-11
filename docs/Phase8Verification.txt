@@ -1,0 +1,45 @@
+PHASE 8 — FINAL VERIFICATION (2026-12-09)
+No separate database, migrations, container, backup or production test fixture was created.
+SQL integration and write E2E remain disabled under docs/TestingGuide.md.
+
+dotnet restore backend/BookingCare.sln: exit 0, dependencies up to date.
+dotnet build backend/BookingCare.sln --no-restore -c Release: exit 0, 0 warnings, 0 errors.
+dotnet test backend/BookingCare.Tests --no-build -c Release: 135 passed, 0 failed, 0 skipped.
+  115 UnitTests cases (69 new Schedule cases), 20 non-SQL model/DI cases.
+  TRX: backend/TestResults/Phase8/phase8-safe.trx.
+Frontend: npm.cmd test: 66 passed, 0 failed, 10 files.
+Frontend: npm.cmd run build and npm.cmd run lint: exit 0, no warnings.
+EF has-pending-model-changes --no-build --configuration Release: no changes.
+Protected schema files: 18 checked, 0 changed.
+
+SQL metadata read-only:
+19 business tables, 8 existing migrations.
+DoctorSchedules/TimeSlots RowVersion: timestamp, 8 bytes.
+Unique: IX_DoctorSchedules_DoctorId_WorkDate, IX_TimeSlots_DoctorScheduleId_StartTime.
+Checks: EndTime>StartTime, duration1800 seconds, startminute00/30 and seconds0.
+FK TimeSlots->DoctorSchedules and DoctorSchedules->Doctors: NO_ACTION.
+DoctorSchedules=0 and TimeSlots=0 before/after.
+Existing test database count remains 36, none added or deleted.
+
+Temporary API smoke, port5002 with existing development configuration:
+Swagger 26 Schedule actions / 22 route paths.
+GET /api/health:200.
+GET /api/doctor/schedules and /api/admin/schedules without auth:401.
+GET /api/doctors/1/available-dates:404 (no such Doctor).
+GET /api/doctors/1/available-slots?date=2026-12-10:404.
+GET /api/doctors/1/available-slots?date=invalid:400.
+No login or write endpoints invoked.
+Sandbox host on5001 had Windows DPAPI/logging/credential issues; approved host5002 worked.
+Temporary hosts stopped before final successful build (intermediate file-lock build failure resolved).
+
+Browser UI preview, existing Chromium, every /api intercepted with mock JSON:
+Mobile390px batch form visible; slot detail visible; document overflow=false.
+Admin schedule table visible; public availability visible; runtime page errors=[].
+Command: node scripts/Preview-ScheduleUI.mjs. No browser installation, SQL or server writes.
+This is simulated UI verification, not authenticated SQL/fullstack verification.
+
+NOT RUN / NOT VERIFIED ON SQL:
+Concurrent inserts, unique constraint violations, RowVersion conflict writes, transaction rollback,
+batch atomicity, cross-module locking/races, FK protection during slot deletion.
+Authenticated manual workflows and fullstack writes require explicitly permitted user data.
+Source, fake business tests, tracker tests and SQL metadata are distinct evidence.

@@ -1,0 +1,32 @@
+Ngày kiểm chứng: 09/12/2026 (Asia/Bangkok)
+Backend: dotnet restore/build Debug thành công, 0 warning/0 error.
+Backend Release: dotnet build -c Release thành công, 0 warning/0 error.
+Backend final: dotnet test --no-build -c Release: 270 Passed, 0 Failed, 0 Skipped.
+SQL test DB: BookingCareDB_Tests_612bd216806f4a0a803c4ccdbd4bcdb3
+TRX: backend/TestResults/Phase5/phase5-final.trx
+270 gồm 227 kiểm thử SQL Server thực, 43 không SQL.
+Theo namespace: 23 UnitTests, 247 IntegrationTests (trong đó có 20 model/DI không SQL).
+Giai đoạn5 bổ sung 46 SQL tests +4 unit tests; toàn bộ 220 test cũ tiếp tục đạt.
+
+Frontend: npm ci thành công, audit0 vulnerabilities; build thành công; oxlint sạch.
+Vitest: 5 files, 34 Passed, 0 Failed, 0 Skipped.
+Playwright: 8 Passed, 0 Failed, 0 Skipped, 24.5s.
+6 auth regression flows, 2 user-management flows bao phủ 8 luồng yêu cầu.
+E2E DB: BookingCareDB_Tests_b120a2cf3c7e4239bff5430bfb27b0b2
+SMTP collector loopback, Chromium headless, React dev server + API thật, không mock API.
+Health HTTP200; Swagger16 action mới thuộc /api/users và /api/roles.
+Swagger vẫn giữ /api/auth; không route test trong production API.
+
+dotnet ef migrations has-pending-model-changes: No changes have been made to the model since the last migration.
+18 protected files trong Phase4Baseline.json (8 migration,8 designer,snapshot,BookingCareDB.sql): 0 thay đổi SHA256.
+Migration directory18 files bao gồm .gitkeep; không thêm migration.
+BookingCareDB:19 bảng nghiệp vụ,8 migration.
+Có thêm bảng hệ thống EF __EFMigrationsHistory và bảng sơ đồ SSMS sysdiagrams (create_date2026-12-08 22:17:52.590).
+Đếm sys.tables chỉ bỏ history sẽ ra20; đó không phải20 bảng nghiệp vụ.
+Users chính9,9 inactive; không ghi user-management test vào DB chính, không cleanup/xóa dữ liệu.
+Kiểm tra source: repository không SaveChanges, controller không AppDbContext.
+
+Không chạy: Internet SMTP, production deployment/non-Windows native assets, penetration/load/distributed stress tests.
+Các fault injection có SQL thực để kiểm tra rollback, nhưng không mô phỏng đầy đủ mất điện/mất kết nối đúng thời điểm COMMIT.
+Giữ file mới khi commit outcome không chắc chắn, cần đối soát; không khẳng định không bao giờ orphan.
+

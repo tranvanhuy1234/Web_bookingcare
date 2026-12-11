@@ -1,0 +1,67 @@
+BOOKINGCARE — PHASE12 FINAL SAFE VERIFICATION
+Date: 10/12/2026 GMT+7. Workspace D:\datlichkhambenh, no Git repository.
+No new database/container/backup/SQLite/browser/package. No main DB writes/real login/SMTP/upload.
+
+Executed:
+dotnet build backend/BookingCare.sln --no-restore -c Release
+  PASS, 0 warnings / 0 errors.
+dotnet test backend/BookingCare.Tests --no-build -c Release --logger "trx;LogFileName=Phase12Safe.trx"
+  PASS 524/524, 0 failed, 0 skipped in SAFE DEFAULT FILTER.
+  504 namespace UnitTests + 20 existing model/DI. New Chat cases=99.
+  SQL integration excluded by filter and always-Skip guard retained; not executed.
+  TRX backend/BookingCare.Tests/TestResults/Phase12Safe.trx.
+npm.cmd test -- --reporter=dot (frontend)
+  PASS 189/189, 23 files, 38 new cases.
+  Existing ScheduleManagement fixture logs duplicate React key20; unrelated to Chat, not hidden.
+npm.cmd run build
+  PASS; base496.95kB/gzip140.86, ChatContext9.31/3.47, ChatPage15.36/5.44,
+  messageUtils2.23/1.15, CSS19.38/5.16kB.
+npm.cmd run lint
+  PASS 0 warnings.
+dotnet ef migrations has-pending-model-changes --project backend/BookingCare.Infrastructure --startup-project backend/BookingCare.API --no-build --configuration Release
+  No changes have been made to the model since the last migration.
+Phase4Baseline protected hashes: 18 entries, 0 changed.
+
+Read-only SQL, Windows identity:
+  19 business tables + __EFMigrationsHistory + existing sysdiagrams.
+  8 migrations. Conversations0, Members0, Messages0, Appointments0, Reviews0, Notifications0.
+  36 existing BookingCareDB_Tests_* databases, total2019.25MB retained.
+  Earlier raw sys.tables count excluding only migration history=20 includes sysdiagrams; business count=19.
+  No schema/data writes; no migrate/EnsureCreated/reset/drop/seed/delete.
+
+Temporary API localhost5002, Development, Notification__EnableHostedWorkers=false, EnableEmailNotifications=false:
+  Swagger14 Chat paths /18operations; all18 unauthenticated calls401.
+  /hubs/chat/negotiate POST no token401.
+  /hubs/chat/negotiate Origin https://untrusted.invalid403.
+  /api/chat/conversations?access_token=fake401.
+  Chat private storage path not created.
+  Sandbox host emitted DPAPI/EventLog warnings reading existing keyring; did not alter/delete keyring.
+  No authenticated/fullstack claim. Temporary host stopped after smoke, existing Vite left alone.
+
+node scripts/Preview-ChatUI.mjs
+  ALL API/HUB/AUTH mocked; no SQL/SMTP/real auth/file writes.
+  Long string IDs, send Sent, mute/unmute-control, archive/unarchive-control PASS.
+  Mock actions [send,read,mute,archive], send exactlyonce.
+  Mobile390x844 overflowfalse, desktop1440x900 overflowfalse; runtimeErrors[].
+
+Tests cover:
+ 7 status matrix, idempotency same GUID/changed payload/edited/deleted/closed state,
+ sender ownership, reply scope, hash/no-op/15min/tombstone redaction,
+ monotonic watermark, preference ownership, session recheck under locks, commit-before-signals,
+ notificationfailure rollback orchestration, signalfailure aftercommit,
+ fake compensation knownrollback vs unknowncommitretain,
+ actual guard membership/role/profile restrictions,
+ bounded/multi-tab presence and typing, fake SignalR delivery/session filtering,
+ strictUTF8/signature/Skia reencode/malformedOffice/internalrels/unsupportedPDF/traversal/pathroots,
+ EF SQL translation without connection and existing composite key/index model.
+ Frontend services/cursors/versions/FormData/blob authorization/error parsing,
+ BigInt merge/late events/tombstone/limits, IME/explicitsend/read actual visibility,
+ abort on switch/logout, retry sameGUID/reconnectolddelete, objectURL cleanup.
+
+NOT EXECUTED/NOT PROVEN:
+ SQL write constraints/races/applock/rollback/commit durability and ID ordering under real concurrency;
+ authenticated SignalR WebSockets/revocation/idle expiry/multi-instance;
+ real private file IO/upload/download/reparse/ACL/malware and full security assessment;
+ fullstack with real data/SMTP. PDF rejected415; Office restricted subset.
+ 22 manual flows in Phase12Report remain pending authorized data, not claimed passed.
+Notification workers/email remain false. No Phase13 work.

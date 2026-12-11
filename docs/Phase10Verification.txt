@@ -1,0 +1,104 @@
+BOOKINGCARE PHASE 10 — FINAL SAFE VERIFICATION
+Ngày: 10/12/2026 (Asia/Bangkok/Việt Nam)
+Workspace: D:\datlichkhambenh
+Không có Git repository; không init/commit/reset/push.
+
+1. Backend
+dotnet restore backend/BookingCare.sln
+  Success; all projects up-to-date.
+dotnet build backend/BookingCare.sln --no-restore -c Release
+  Success; 0 warning, 0 error.
+dotnet test backend/BookingCare.Tests --no-build -c Release
+  Passed317, Failed0, Skipped0.
+  TRX: backend/TestResults/Phase10/phase10-default.trx
+dotnet test backend/BookingCare.Tests --no-build -c Release --filter FullyQualifiedName~BookingCare.Tests.UnitTests
+  Passed297, Failed0, Skipped0.
+  TRX: backend/TestResults/Phase10/phase10-unit.trx
+Baseline239default/219unit -> thêm78case notification.
+20case metadata/DI nằm ngoài namespace UnitTests.
+Default runsettings chỉ chọn unit/metadata/DI. SQL integration KHÔNG CHẠY, không suy ra Passed từ Skipped0.
+Lượt phase10-notifications.trx69case là kiểm tra phát triển trước khi thêm8realtime+1adapter-error case; final default bao đủ78.
+
+2. Frontend
+npm.cmd test -- --run:119passed,0failed,15files.
+Baseline87 -> thêm32case.
+npm.cmd run build: success;211modules.
+JS467.31kB/gzip133.35kB; CSS14.08kB/gzip3.99kB.
+npm.cmd run lint: success, không cảnh báo.
+
+3. API smoke thật, KHÔNG xác thực, không ghi
+Chạy DLL Release tạm ở localhost:5002, Development, contentRoot hiện có.
+Notification__EnableHostedWorkers=false
+Notification__EnableEmailNotifications=false
+Không --bootstrap-admin, không migration/init/seed.
+Startup lần đầu phát hiện mảng ReminderHours bị binder append default; đã sửa PostConfigure và khởi động lại thành công.
+Swagger có đúng5action notification:
+GET /api/notifications ->401
+GET /api/notifications/9223372036854775807 ->401
+GET /api/notifications/unread-count ->401
+PATCH /api/notifications/1/read ->401
+PATCH /api/notifications/read-all ->401
+GET /api/notifications?access_token=fake-smoke ->401
+POST /hubs/notifications/negotiate?negotiateVersion=1 ->401
+POST Hub negotiate với Origin=https://evil.example ->403
+Các PATCH chưa auth bị chặn trước service, không là test ghi SQL.
+API5002 đã dừng sau smoke. Backend cũ/các dịch vụ người dùng không bị dừng.
+
+4. SignalR
+Fake IHubContext/ISingleClientProxy/ITokenService: targeting đúng user, payload chỉ notificationId string, session revoked/expired không gửi, không chạm user khác.
+Middleware fake: exact route, origin rejection, query-token redaction.
+Frontend HubConnectionBuilder mock: latest JWT/refresh/bounded retries/401403 stop/cleanup.
+KHÔNG KIỂM CHỨNG: live JWT handshake, WebSocket authenticated, expiry/revoke trên server, nhiều tab thật, reconnect qua proxy.
+Browser preview Hub bị chặn bằng mock401, không là bằng chứng SignalR live.
+
+5. Browser UI-only preview
+node scripts/Preview-NotificationUI.mjs
+Dùng Playwright/Chromium đã có; chặn TOÀN BỘ /api và /hubs.
+Không connect SQL/SMTP, không dùng JWT thật, không tạo account/session/lịch thật.
+Đã đạt: login return /notifications; center; count125/badge99+; dropdown/Escape; mockReadAll; count0 từ mockREST;390px/1440px không horizontal overflow; runtimeErrors=[].
+Mock write1 chỉ fulfilled trong browser, không chuyển đến API thật.
+Lượt đầu chưa quay lại center vì allow-list login cũ chỉ booking; đã bổ sung authReturnUrl chỉ mở thêm /notifications và preview lại đạt.
+
+6. SQL/model CHỈ ĐỌC
+Server localhost; BookingCareDB; Windows integrated authentication.
+19bảng nghiệp vụ;8migration.
+Có __EFMigrationsHistory và sysdiagrams sẵn có, không tính vào19business tables.
+Notifications=0; Appointments=0; AppointmentStatusHistories=0.
+Notifications17columns giữ nguyên:
+Id/UserId/Type/Title/Content/AppointmentId/ReferenceType/ReferenceId/IsRead/ReadAt/ScheduledAt/PublishedAt/EmailStatus/EmailSentAt/RetryCount/DeduplicationKey/CreatedAt.
+Indexes giữ nguyên PK_Notifications, IX_Notifications_AppointmentId,
+IX_Notifications_DeduplicationKey UNIQUE WHERE key IS NOT NULL,
+IX_Notifications_UserId_IsRead_CreatedAt.
+dotnet ef migrations has-pending-model-changes --project backend/BookingCare.Infrastructure --startup-project backend/BookingCare.API --no-build --configuration Release
+  No changes have been made to the model since the last migration.
+Protected files Phase4Baseline.json:18; hash changes0.
+Migration source/designer16files cho8migration; snapshot/SQL baseline giữ nguyên.
+Không thêm table/column/index/enum/migration.
+Query ToQueryString kiểm tra NOT EXISTS latestdue reminder gồm published sibling, connection vẫn Closed.
+KHÔNG CHỨNG MINH: locks/unique/ExecuteUpdate/rollback/concurrency/transaction SQL thực tế hoặc query performance.
+
+7. SMTP/worker
+KHÔNG gửi email thật; không chạy worker publish/send trên BookingCareDB.
+Defaults EnableHostedWorkers=false, EnableEmailNotifications=false.
+Unit fake: recipient allow-list, initial0+retry1..3, terminal permanent/unknown,
+unexpected sender exception terminal, disabled/noeligible/sent/notrequired, không SQL transaction lúc gửi.
+Không có SMTP credentials thật trong báo cáo/source mới.
+SMTP acceptance/inbox/TLS thật và race SMTP/DB chưa kiểm chứng.
+
+8. Dung lượng
+Không tạo DBtest/SQLite/container/backup. Không dữ liệu giả trên DB chính.
+36 DBtest cũ vẫn tồn tại, tổng2019.25MB; không xóa.
+Không cài browser hoặc NuGet mới.
+Chỉ dependency trực tiếp mới @microsoft/signalr10.0.11 exact (+16packages khi npm install kể cả transitives).
+Không nâng React/Vite/.NET/EF/Router/Playwright.
+Đo thư mục frontend/node_modules/@microsoft/signalr:2,838,457bytes.
+Đo backend/TestResults/npm-cache:4,405,951bytes tại lượt kiểm tra.
+Các số này không đại diện tổng dung lượng mọi transitive/node_modules.
+TestResults/Phase10 khoảng1.3MB tại lượt đo; không tự dọn artifacts/cache/dependencies.
+Không xóa database, log, backup, source hoặc migration.
+
+9. Phạm vi
+Hoàn thành mã nguồn32NOT/5REST/1Hub/2workers và unit an toàn.
+Không tuyên bố SMTP/SignalRauthenticated/SQLwrite/fullstack thật đã passed.
+Tài liệu: Phase10Report.md A–P và6design/API documents.
+Dừng ở giai đoạn10; chưa làm giai đoạn11.

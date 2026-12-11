@@ -1,0 +1,17 @@
+09/12/2026 — Authentication refactor
+dotnet restore: success.
+dotnet build: success,0 warnings,0 errors.
+dotnet test:271 Passed,0 Failed,0 Skipped.
+SQL:BookingCareDB_Tests_596c16443aa54333a1009c2a1aee015f.
+TRX:backend/TestResults/AuthRefactor/auth-refactor.trx.
+Frontend build success; oxlint clean; Vitest35 Passed/0 Failed/0 Skipped across6 files.
+Playwright8 Passed/0 Failed/0 Skipped,26.6s.
+E2E:BookingCareDB_Tests_b698b69d77144818b07416f5c84864e3.
+Health200. Swagger auth12 HTTP actions=11 business+csrf; verify/resend absent.
+No pending model changes.18 protected schema files SHA256 unchanged.
+BookingCareDB19 business tables,8 migrations,IsEmailVerified column exists.
+Main Users9,disabled9; no main data write/cleanup.
+SMTP remains for recovery; registration/login work with missing SMTP configuration.
+Email ownership is not verified. JWT/refresh/replay/revoke/role/lockout/CSRF unchanged.
+No Internet SMTP/production/load/penetration/Linux browser-matrix verification.
+

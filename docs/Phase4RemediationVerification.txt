@@ -1,0 +1,27 @@
+﻿DatabaseName|VerifiedAtUtc
+------------|-------------
+BookingCareDB|2026-12-09 04:37:51.8767691
+RetainedIncidentUsers|DisabledIncidentUsers
+---------------------|---------------------
+9|9
+UnrevokedRefreshTokens
+----------------------
+0
+UnrevokedUnusedResetTokens
+--------------------------
+0
+RetainedPatientProfiles
+-----------------------
+9
+RetainedRoleAssignments
+-----------------------
+9
+RetainedRefreshTokenRows
+------------------------
+5
+BusinessTables
+--------------
+19
+AppliedMigrations
+-----------------
+8

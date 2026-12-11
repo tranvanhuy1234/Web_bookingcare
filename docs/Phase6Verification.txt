@@ -1,0 +1,24 @@
+09/12/2026 — Specialty Management
+Baseline: Backend build success0 warning/error; Frontend build success.
+Final: dotnet restore success. Debug/Release build success0 warning/error.
+SQL-backed backend suite Debug328 Passed/0 Failed/0 Skipped.
+Final Release suite328 Passed/0 Failed/0 Skipped,73s.
+SQL DB:BookingCareDB_Tests_82d3544d587a42ec8ca4c34cbdb4a1ef.
+TRX:backend/TestResults/Phase6/phase6-release.trx.
+328=36 UnitTests namespace+292 IntegrationTests namespace.
+SQL real272; nonSQL56 (20 model/DI are in IntegrationTests namespace).
+New phase6 tests:14 unit+43 SQL.
+Frontend npm ci success,audit0 vulnerabilities;build success;oxlint clean.
+Vitest43 Passed/0 Failed/0 Skipped across7 files.
+Playwright10 Passed/0 Failed/0 Skipped,37.9s.
+E2E DB:BookingCareDB_Tests_0274c13748144d7fa2bd88fa73c111e8.
+Includes8 existing Auth/User flows and2 Specialty flows covering11 requested business journeys.
+Specialty guard fixture uses sqlcmd -I and validates test DB prefix; no fixture writes to main database.
+Health200,Public GET /api/specialties200,Swagger12 Specialty actions.
+No pending model changes.18 protected schema/migration files SHA256 unchanged.
+Main BookingCareDB19 business tables,8 migrations,9users all inactive,0Specialties.
+No migration/entity/enum/configuration schema changes or physical Specialty deletes.
+Source checks:repository noSaveChanges;new controllers noAppDbContext/repository.
+No Internet SMTP,production/Linux native,load/penetration/distributed stress validation.
+Future Doctor/Appointment writers must participate in Specialty locking;not implemented here.
+

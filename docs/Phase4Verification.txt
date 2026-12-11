@@ -1,0 +1,42 @@
+﻿Phase 4 verification - 2026-12-09
+Health HTTP: 200
+Health JSON: {"status":"Healthy","message":"BookingCare API is running"}
+Swagger HTML HTTP: 200
+Auth paths including technical CSRF: 14
+Test-only paths in production OpenAPI: 0
+Bearer security scheme: True
+CSRF security scheme: True
+Protected migration/snapshot/schema script files: 18
+Changed protected files: 0
+Backend total/passed/failed/notExecuted: 220/220/0/0
+Non-SQL tests: 39
+SQL Server tests: 181
+Backend final build: 0 warnings / 0 errors
+Restore: success; pending model changes: none
+Frontend npm ci/build/lint: passed; npm audit: 0 vulnerabilities
+Frontend Vitest: 21 passed / 0 failed
+Chromium E2E: 6 passed / 0 failed
+SMTP protocol to loopback collector tested; Internet delivery not tested
+Final SQL fixture DB: BookingCareDB_Tests_d21aef7b9bf44039b0ab84fb6f711f34
+E2E DB: BookingCareDB_Tests_eb786ad93b784652abbd91be7e42ad80
+Known incident: 9 fake accounts in main DB, not cleaned; remediation review SQL not executed
+DatabaseName|BusinessTables
+------------|--------------
+BookingCareDB|19
+AppliedMigrations
+-----------------
+8
+IncidentSyntheticUsers
+----------------------
+9
+IncidentPatientProfiles
+-----------------------
+9
+IncidentRoleAssignments
+-----------------------
+9
+IncidentRefreshTokenRows
+------------------------
+5
+
+Resolution after explicit user approval (2026-12-09): 9 accounts disabled, 4 refresh tokens revoked, 0 reset tokens to revoke. No records deleted. See Phase4RemediationVerification.txt; the earlier incident status above is a pre-approval snapshot.

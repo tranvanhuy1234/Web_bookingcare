@@ -1,0 +1,5 @@
+<RunSettings>
+  <RunConfiguration>
+    <TestCaseFilter>FullyQualifiedName~BookingCare.Tests.UnitTests|FullyQualifiedName~BookingCare.Tests.IntegrationTests.Data.DatabaseModelTests|FullyQualifiedName~BookingCare.Tests.IntegrationTests.DependencyInjection</TestCaseFilter>
+  </RunConfiguration>
+</RunSettings>

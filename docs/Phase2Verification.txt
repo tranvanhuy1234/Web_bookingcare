@@ -1,0 +1,85 @@
+﻿ServerName|ProductVersion|DatabaseName
+----------|--------------|------------
+Admin-PC|16.0.1000.6|BookingCareDB
+BusinessTables
+--------------
+19
+BusinessTable
+-------------
+Appointments
+AppointmentStatusHistories
+AuditLogs
+ConversationMembers
+Conversations
+Doctors
+DoctorSchedules
+DoctorSpecialties
+Messages
+Notifications
+PasswordResetTokens
+Patients
+RefreshTokens
+Reviews
+Roles
+Specialties
+TimeSlots
+UserRoles
+Users
+Id|Name|Description
+--|----|-----------
+1|Admin|Quản trị viên
+2|Doctor|Bác sĩ
+3|Patient|Bệnh nhân
+MigrationId|ProductVersion
+-----------|--------------
+20261208150023_InitialCreate|10.0.15
+20261208150049_AddMedicalProfiles|10.0.15
+20261208150108_AddDoctorSchedules|10.0.15
+20261208150133_AddAppointments|10.0.15
+20261208150149_AddNotifications|10.0.15
+20261208150209_AddReviews|10.0.15
+20261208150230_AddChat|10.0.15
+20261208150254_AddAuditLogs|10.0.15
+name|filter_definition
+----|-----------------
+IX_Appointments_RescheduledFromId|([RescheduledFromId] IS NOT NULL)
+IX_Appointments_TimeSlotId|([Status] IN ((0), (1), (2), (5)))
+IX_Conversations_AppointmentId|([Type]=(1) AND [AppointmentId] IS NOT NULL)
+IX_Doctors_LicenseNumber|([LicenseNumber] IS NOT NULL)
+IX_DoctorSpecialties_DoctorId|([IsPrimary]=(1) AND [IsActive]=(1))
+IX_Notifications_DeduplicationKey|([DeduplicationKey] IS NOT NULL)
+CascadingForeignKeys
+--------------------
+0
+DisabledOrUntrustedForeignKeys
+------------------------------
+0
+UnexpectedUserSeeds
+-------------------
+0
+
+dotnet test TRX counters (final run):
+
+
+total               : 72
+executed            : 72
+passed              : 72
+failed              : 0
+error               : 0
+timeout             : 0
+aborted             : 0
+inconclusive        : 0
+passedButRunAborted : 0
+notRunnable         : 0
+notExecuted         : 0
+disconnected        : 0
+warning             : 0
+completed           : 0
+inProgress          : 0
+pending             : 0
+
+
+
+Backend build: 0 warnings, 0 errors.
+EF pending-model-changes: none.
+Health API: HTTP 200; Swagger HTML: HTTP 200; frontend build/lint: passed.

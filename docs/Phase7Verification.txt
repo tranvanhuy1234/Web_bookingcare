@@ -1,0 +1,33 @@
+PHASE 7 — VERIFICATION RECORD
+Finalization: 2026-12-09
+
+User instruction at finalization: do not run further tests that create a separate database.
+No SQL integration or E2E runner was executed during this finalization.
+No tests were redirected to the application database.
+
+Checks performed during finalization:
+dotnet build backend/BookingCare.sln --no-restore -c Release
+  Exit 0; 0 warnings; 0 errors.
+npm.cmd run build (frontend)
+  Exit 0; Vite 8.4.2; 126 modules.
+npm.cmd run lint (frontend)
+  Exit 0.
+
+Existing TRX results inspected (not rerun):
+backend/TestResults/Phase7/phase7-final.trx
+  Total 366; passed 366; failed 0 (Debug).
+  UnitTests namespace: 46; IntegrationTests namespace: 320.
+backend/TestResults/Phase7/phase7-release-diskfull.trx
+  Total 366; passed 275; failed 91 (SQL PRIMARY datafile unable to grow).
+backend/TestResults/Phase7/phase7-release.trx
+  Total 366; passed 365; failed 1.
+  ExplicitCommitRequiresSaveAndIsVisibleFromIndependentContext: SQL execution timeout.
+  Root cause of remaining timeout is not independently confirmed by rerun.
+
+Earlier verified frontend results:
+Vitest 49 passed / 0 failed / 0 skipped, 8 files.
+Playwright 12 passed / 0 failed / 0 skipped (10 regression + 2 Phase7 journeys).
+
+Earlier schema checks: 19 business tables, 8 migrations; protected migration/snapshot/SQL
+baseline hashes unchanged. No Phase7 application DB writes, drop/reset or new migration.
+Detailed scope, manual run instructions and limitations: docs/Phase7Report.md.

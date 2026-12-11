@@ -1,0 +1,146 @@
+BOOKINGCARE — PHASE11 FINAL SAFE VERIFICATION
+Ngày:10/12/2026, timezone Việt Nam/GMT+7
+Workspace D:\datlichkhambenh. Không Git repository, không init/reset/commit/push.
+
+1. Schema audit CHỈ ĐỌC
+SQL localhost, BookingCareDB, Windows integrated.
+Reviews trước triển khai=0; sau kiểm chứng=0.
+19business tables,8migration; sysdiagrams/__EFMigrationsHistory có sẵn thống kê riêng.
+Reviews14columns:
+Id int, AppointmentId int, Rating int, Comment nvarchar2000,
+DoctorReply nvarchar2000, RepliedAt datetime2, ModerationStatus int,
+ModeratedByUserId int nullable, ModeratedAt datetime2 nullable,
+ModerationReason nvarchar500, CreatedAt datetime2, UpdatedAt datetime2 nullable,
+IsDeleted bit, DeletedAt datetime2 nullable.
+PK_Reviews; IX_Reviews_AppointmentId UNIQUE không filter;
+IX_Reviews_ModeratedByUserId.
+CK_Reviews_Rating1..5; CK_Reviews_ModerationStatus0..3.
+FK Reviews->Appointments/Users(ModeratedBy) NO_ACTION.
+Không thêm/sửa table/column/index/constraint/enum/rowversion/migration.
+Appointments=0; Notifications=0 ở lượt chỉ đọc cuối.
+Existing test DB36, tổng2019.25MB, không thêm/xóa.
+
+2. Model/migration
+dotnet ef migrations has-pending-model-changes --project backend/BookingCare.Infrastructure --startup-project backend/BookingCare.API --no-build --configuration Release
+  No changes have been made to the model since the last migration.
+Phase4Baseline.json18protected migration/designer/snapshot/SQLfiles: hashchanges0.
+DomainReview/ReviewModerationStatus/ReviewConfiguration giữ nguyên.
+AuditableEntityInterceptor có thay logic timestamp riêng Review, không model metadata.
+
+3. Backend final
+dotnet build backend/BookingCare.sln --no-restore -c Release
+  Success,0warning,0error.
+dotnet test backend/BookingCare.Tests --no-build -c Release
+ 425passed,0failed,0skipped.
+ TRX backend/TestResults/Phase11/phase11-default.trx
+dotnet test backend/BookingCare.Tests --no-build -c Release --filter FullyQualifiedName~BookingCare.Tests.UnitTests
+ 405passed,0failed,0skipped.
+ TRX backend/TestResults/Phase11/phase11-unit.trx
+Reviewnamespace108passed (phase11-reviews.trx).
+Baseline317default/297unit ->108newcases;20defaultmetadata/DI ngoài unit namespace.
+Không chạy SQL integration/TestHost ghi/E2E. Default.runsettings chỉ chọn safe tests.
+Skipped0 không phải SQL testsPassed: SQLfixture/SqlServerFact/configE2E bị chặn vẫn giữ nguyên.
+Reviewmetadata context tên MetadataOnly không mở connection, không tạo database.
+
+4. Unit coverage
+Eligibility all7Appointmentstates/ownership/existing/deleted/profile/retiredDoctor.
+Rating1..5/invalid0,6/optionalcomment/length/unique/noDoctorNoticePending.
+Edit Pending/Published/Rejected/resetdecision/reply/noop/stale/Hiddendeny.
+Softdelete/restore sameIDCreatedAt, Hiddenretainsdecision, otherstatusesreset.
+Moderation4valid/12invalid transitions, requiredreason, deleted/stale/interest/role.
+Replyscope/published/empty/overlength/createoverwrite/noop/update/delete.
+Hashcontent/reply/decision/deletefields/null/DateTimeKind/invalidtoken.
+Frozen-clock two distinct approvals ->distincteventversions.
+Interceptor monotonicReviewUpdatedAt test withoutSQL, other module policy retained.
+Notificationrecipientmatrix/stablekey/reapprovalseparatepatient/firstDoctoronce/sameUserdedup.
+Reviewcreator NotRequiredemail even optionEmailenabled, noSave/Commit/network increator.
+Notification/savefailure -> noCommit and rollback orchestration.
+MetadataAVG/COUNT/GROUPBY/scopedfilters/order-before-OFFSET, DbConnectionClosed.
+Không lấy fake assertions làm bằng chứng SQL atomicity/unique/locks/aggregatevalues.
+
+5. Frontend final
+npm.cmd test -- --run
+ 151passed,0failed,18files. Baseline119 ->32newReviewcases.
+npm.cmd run build
+ Success,241modules.
+ JS491.08kB/gzip138.89kB; CSS15.99kB/gzip4.42kB.
+npm.cmd run lint
+ Success, không cảnh báo.
+Không npm install/ci/packageupgrade/browserdownload.
+Trong lượt phát triển jsdomthiếu showModal được stub riêng test; textassertlabel đã sửa.
+DoctorLayout từng bị trống do reader không chờ processhoàntất; đã sửa reader chờ, khôi phục nav và kiểm tra build/browserDoctorroute.
+
+6. API smoke thật, worker/emailOFF, không authwrites
+API tạm localhost:5002, Development, contentRoot hiện có.
+Notification__EnableHostedWorkers=false
+Notification__EnableEmailNotifications=false
+Không bootstrap/migrate/seed/login.
+Startup success; GET/api/health Healthy.
+Swagger count20Reviewactions.
+Swagger DoctorDtofields:
+doctorId,fullName,avatarUrl,qualification,experienceYears,biography,consultationFee,
+specialties,averageRating,totalReviews,primarySpecialty.
+Swagger PublicReviewDtofields:
+id,rating,comment,reviewerDisplayName,doctorReply,repliedAt,createdAt,isVerifiedReview.
+Không PatientId/UserId/AppointmentId/fullname/internalmoderation trong PublicReviewDto.
+
+GET /api/patient/appointments/{id}/review-eligibility ->401
+POST /api/patient/reviews ->401
+GET /api/patient/reviews ->401
+GET /api/patient/reviews/{id} ->401
+PUT /api/patient/reviews/{id} ->401
+DELETE /api/patient/reviews/{id} ->401
+GET /api/doctor/reviews ->401
+GET /api/doctor/reviews/{id} ->401
+GET /api/doctor/reviews/summary ->401
+POST /api/doctor/reviews/{id}/reply ->401
+PUT /api/doctor/reviews/{id}/reply ->401
+DELETE /api/doctor/reviews/{id}/reply ->401
+GET /api/admin/reviews ->401
+GET /api/admin/reviews/{id} ->401
+PATCH /api/admin/reviews/{id}/approve ->401
+PATCH /api/admin/reviews/{id}/reject ->401
+PATCH /api/admin/reviews/{id}/hide ->401
+PATCH /api/admin/reviews/{id}/publish ->401
+GET /api/doctors/2147483647/reviews ->404
+GET /api/doctors/2147483647/rating-summary ->404
+Các private writes bị chặn trước service, không SQLbusinesswrite.
+GET /api/doctors?sortBy=rating&sortDirection=ASC|DESC&pageSize=1 ->200,total0/items0.
+GET /api/doctors?sortBy=reviewCount&sortDirection=ASC|DESC&pageSize=1 ->200,total0/items0.
+Không suy ra aggregate/rating/tie-break đúng với dataset có review.
+API5002 đã dừng sau smoke; không dừng dịch vụ cũ của người dùng.
+
+7. Browser UI-only
+node scripts/Preview-ReviewUI.mjs
+Playwright/Chromium đã có, chặn TOÀN BỘ /api và /hubs; authmock theo từng rolecontext.
+Không thật login/session, SQL, SMTP, hubJWT hay ghi DB.
+Đạt:
+Patient Completed UI ->star4/comment ->mockPOST ->Pending.
+AdminviewcurrentReview ->confirmApprove ->mockPublished.
+GuestpublicDoctor ->Bệnh nhânẩn danh, khôngprivatePatientname.
+DoctorownerUI ->replycreate ->mockPatientdetail thấyreply.
+PatienteditPublished ->warning ->star3 ->Pending +resetreply.
+Mockwrites4: patient-create/admin-approve/doctor-reply/patient-edit.
+390pxmobile/1440pxdesktop: khônghorizontaloverflow.
+RuntimeErrors=[].
+Đây không là fullstackE2E, SQLconcurrency, permissionJWTlive hoặc SignalRlive.
+
+8. Chưa kiểm chứng
+SQLunique/check/FKwrites/rollback/locks/deadlocks/concurrentcreate/restore/moderation/reply.
+AVG/COUNT/distribution/tie-break/filter+pagination với dữ liệu cóReview.
+ConcurrentHTTP cóJWT/Userprofile thật; private Reviewroleownership live.
+AtomicReview+Notification SQL thật.
+AuthenticatedSignalR/multi-tab/expiry/revoke; không hề xây hub mới.
+SMTP/emailReview khônggửi và khôngtestthật; Review NotRequiredemail.
+Không épCompleted bằngSQL/đổiclock hoặc fakebulkdata để kiểm chứng.
+
+9. Dung lượng/phạm vi
+Không testDB/SQLite/container/backup/datasourcecopy mới.
+Không package/NuGet/browserdependency mới; versions/package-lock giữ nguyên.
+36DBtestcũ2019.25MB không xóa.
+Phase11testartifactđo1,791,021bytes, không dọn dependencies/bin/obj/dist/source/migration/DB.
+50REVfunctions/20REST/khôngschema/khôngnewHub/worker.
+Không thay authentication/emailverification/appointmentstatemachine/fee/slotoccupancy.
+Notificationworker/email vẫnOFF mặc định.
+Tài liệu ReviewManagementDesign/API/RatingDesign/FrontendReviewManagement/Phase11Report A–P.
+Dừng giai đoạn11, chưa thực hiện12Chat.

@@ -1,0 +1,49 @@
+PHASE 9 FINAL VERIFICATION — 2026-12-10
+No test database, container, SQLite file, migration or backup created.
+No real appointment mutation, login, synthetic account seed or database cleanup was run.
+
+dotnet restore: success; existing packages.
+dotnet build backend/BookingCare.sln --no-restore -c Release: success, 0 warnings, 0 errors.
+Default safe suite: 239 passed / 0 failed / 0 skipped.
+  UnitTests:219 (104 Appointment cases new); metadata/DI without SQL:20.
+Unit-only filter FullyQualifiedName~BookingCare.Tests.UnitTests:219 passed / 0 failed / 0 skipped.
+TRX: backend/TestResults/Phase9/phase9-safe.trx and phase9-unit-only.trx.
+Frontend:87 passed / 0 failed,12 files (21 new cases).
+Frontend build/lint:success, no warnings.
+Final frontend output:JS399.26kB/gzip115.21kB;CSS12.62kB/gzip3.62kB.
+EF pending-model check:no changes.
+Schema baseline18protected files:0changed.
+
+Read-only BookingCareDB metadata:
+19 business tables,8 migrations.
+IX_Appointments_AppointmentCode:unique.
+IX_Appointments_TimeSlotId:unique, filter Status IN (0,1,2,5).
+IX_Appointments_RescheduledFromId:unique, filter RescheduledFromId IS NOT NULL.
+Appointment.RowVersion:timestamp.
+FKs include TimeSlot and composite DoctorId/SpecialtyId to DoctorSpecialties.
+Appointments=0;AppointmentStatusHistories=0 before/after.
+Existing test database count remains36.
+
+Temporary development API on5002, stopped after read-only smoke:
+Swagger:23 Appointment actions,22paths.
+GET health/public doctors:200.
+GET patient/doctor/admin appointments and patient history without token:401.
+No real POST/PATCH endpoint or login invoked.
+
+Existing Chromium UI-only preview:
+Every /api request mocked, including auth and write responses; no SQL/network API writes.
+Guest->Login->Booking return works, no auto-create.
+Three steps->one mocked create->API-loaded success view.
+Patient cards,Doctor reject modal,Admin table visible at390px.
+Detail horizontal overflow:false;runtime page errors:[].
+Command:node scripts/Preview-AppointmentUI.mjs.
+Native next-button accidental submit and PublicRoute return redirect issues found/fixed.
+Initial async test timing issue fixed by waiting for loaded slot option; final tests pass.
+
+NOT RUN / NOT VERIFIED ON SQL:
+Concurrent slot booking;patient overlap concurrent bookings;booking vs block/delete/deactivate/user/role/fee.
+Concurrent confirm/cancel/reschedule;unique filtered violations;RowVersion conflict writes.
+Transaction rollback,old appointment restoration on failed reschedule,history atomicity,FK protection.
+All advanced query translation and authenticated fullstack write workflows.
+Fake/tracker/metadata evidence is distinct from SQL behavioral evidence.
+No stage10 implementation.

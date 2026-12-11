@@ -1,0 +1,27 @@
+.rating-display { margin: .65rem 0; color: #364957; }
+.rating-display > span:first-child { color: #996800; }
+.star-rating { border: 0; padding: .5rem 0; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.star-rating legend { font-weight: 650; }
+.star-rating label { position: relative; cursor: pointer; padding: .2rem; color: #647580; font-size: 2rem; }
+.star-rating label.selected { color: #996800; }
+.star-rating input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.star-rating label:focus-within { outline: 2px solid #007e80; outline-offset: 2px; border-radius: .3rem; }
+.star-rating > span { flex-basis: 100%; font-size: .9rem; }
+.review-list { display: grid; gap: 1rem; margin: 1rem 0; }
+.review-card { padding: 1.1rem; border: 1px solid #d5e6e5; border-radius: .8rem; background: #fff; overflow-wrap: anywhere; }
+.review-card h3 { margin-top: 0; }
+.review-card .avatar.large { width: 48px; height: 48px; font-size: 1.1rem; }
+.review-reply { background: #eff8f6; border-left: 3px solid #138787; padding: 1rem; margin: 1rem 0; overflow-wrap: anywhere; }
+.review-status { display: inline-block; border: 1px solid #badad8; background: #edf8f6; border-radius: 1rem; padding: .2rem .6rem; font-size: .85rem; }
+.review-status-2, .review-status-3 { background: #fff5e7; border-color: #e6c89d; }
+.review-form { display: grid; gap: .8rem; }
+.review-form textarea { width: 100%; min-height: 115px; box-sizing: border-box; }
+.privacy-warning { border-left: 3px solid #b78220; background: #fff9ed; padding: .8rem; }
+.rating-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; border: 1px solid #d5e6e5; padding: 1rem; border-radius: .8rem; margin: 1rem 0; }
+.rating-distribution { flex: 1; min-width: min(260px, 100%); margin: 0; }
+.rating-distribution div { display: flex; gap: .7rem; align-items: center; margin: .3rem 0; }
+.rating-distribution dt { width: 3rem; }
+.rating-distribution dd { margin: 0; flex: 1; display: flex; gap: .7rem; align-items: center; }
+.rating-distribution meter { flex: 1; min-width: 40px; }
+.doctor-reviews-section { margin-top: 2.5rem; }
+@media (max-width: 600px) { .rating-summary { gap: .6rem; } .review-card { padding: .8rem; } }
