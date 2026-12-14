@@ -13,5 +13,5 @@ public sealed record AuditLogQueryParams
     public string? CorrelationId {get;init;}
     public string SortDirection {get;init;}="desc";
     public int PageNumber {get;init;}=1;
-    public int PageSize {get;init;}=20;
+    public int? PageSize {get;init;}
 }

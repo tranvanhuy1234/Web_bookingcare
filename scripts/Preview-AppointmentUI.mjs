@@ -3,11 +3,13 @@
 import { chromium } from '../frontend/node_modules/playwright/index.mjs'
 import { clinicToday, addDays } from '../frontend/src/utils/dateUtils.js'
 const date = addDays(clinicToday(), 1)
+const previewToken = 'e30.' + Buffer.from(JSON.stringify({sub:'10',sid:'appointment-preview-only',exp:Math.floor(Date.now()/1000)+3600})).toString('base64url') + '.unsigned-mock'
 const browser = await chromium.launch({ headless: true })
 const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
 const page = await context.newPage(), errors = [], writes = []
 let loggedIn = false
 page.on('pageerror', e => errors.push(e.message))
+await page.route('**/hubs/**', r => r.fulfill({status:401,body:'{}'}))
 const doctor = { doctorId: 20, fullName: 'Synthetic UI Doctor', qualification: 'BS', experienceYears: 5, consultationFee: 200000, specialties: [{ id: 1, name: 'Tim mạch', isPrimary: true }], primarySpecialty: { id: 1 } }
 const appointment = { id: 51, appointmentCode: 'BC-UI-PREVIEW', doctorId: 20, doctorName: doctor.fullName, specialtyId: 1, specialtyName: 'Tim mạch', timeSlotId: 41, workDate: date, startTime: '09:00:00', endTime: '09:30:00', consultationFee: 200000, status: 0, rowVersion: 'AAAAAAAAAAE=', createdAt: new Date().toISOString(), canCancel: true }
 await page.route('**/api/**', async route => {
@@ -17,7 +19,7 @@ await page.route('**/api/**', async route => {
   else if (p.endsWith('/auth/refresh') || p.endsWith('/auth/login')) {
     if (p.endsWith('/auth/login')) loggedIn = true
     if (!loggedIn) return route.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ detail: 'Preview guest' }) })
-    data = { accessToken: 'synthetic-preview-only', user: { id: 10, fullName: 'Synthetic UI User', roles: ['Patient', 'Doctor', 'Admin'] } }
+    data = { accessToken: previewToken, user: { id: 10, fullName: 'Synthetic UI User', roles: ['Patient', 'Doctor', 'Admin'] } }
   }
   else if (p.endsWith('/doctors/20')) data = doctor
   else if (p.endsWith('/patients/me')) data = { fullName: 'Synthetic Patient', phoneNumber: '0912345678', dateOfBirth: '2000-01-01', gender: 0 }
@@ -33,11 +35,16 @@ await page.route('**/api/**', async route => {
 const origin = process.env.BOOKINGCARE_UI_PREVIEW_ORIGIN || 'http://localhost:5173'
 try {
   await page.goto(origin + '/doctors/20')
-  await page.getByRole('link', { name: /Chọn khám/ }).click()
+  await page.getByRole('button',{name:'Mở lịch tháng'}).click()
+  await page.getByLabel('Ngày khám', { exact: true }).fill(date)
+  await page.getByRole('button',{name:'Xem lịch ngày này'}).click()
+  await page.getByLabel('09:00–09:30', { exact: true }).locator('..').click()
+  await page.getByRole('button', { name: 'GỬI YÊU CẦU ĐẶT LỊCH KHÁM', exact: true }).click()
   await page.getByLabel('Email', { exact: true }).fill('synthetic-preview@example.invalid')
   await page.getByLabel('Mật khẩu', { exact: true }).fill('Synthetic preview password 903!')
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click()
   await page.getByRole('heading', { name: 'Đặt lịch khám', exact: true }).waitFor()
+  await page.screenshot({path:'docs/screenshots/redesign/booking-390.jpg',fullPage:true,type:'jpeg',quality:70})
   console.log('Guest login return to booking: visible')
   if (writes.length) throw new Error('Login must not automatically create an appointment')
   await page.getByText('09:00–09:30', { exact: true }).waitFor()
@@ -45,8 +52,13 @@ try {
   await page.getByLabel('Lý do khám').fill('Synthetic UI reason')
   await page.getByRole('button', { name: 'Tiếp tục' }).click()
   if (writes.length) throw new Error('Unexpected early create')
-  await page.getByRole('button', { name: 'Xác nhận đặt lịch' }).click()
-  await page.getByRole('heading', { name: 'Đã tạo lịch hẹn', exact: true }).waitFor()
+  await page.getByRole('button', { name: 'GỬI YÊU CẦU ĐẶT LỊCH KHÁM' }).click()
+  await page.getByRole('heading', { name: 'Gửi yêu cầu đặt lịch thành công!', exact: true }).waitFor()
+  await page.screenshot({path:'docs/screenshots/redesign/booking-success-390.jpg',fullPage:true,type:'jpeg',quality:70})
+  await page.setViewportSize({width:1440,height:900})
+  await page.evaluate(()=>window.scrollTo(0,0))
+  await page.screenshot({path:'docs/screenshots/redesign/booking-success-1440.jpg',fullPage:true,type:'jpeg',quality:70})
+  await page.setViewportSize({width:390,height:844})
   console.log('Booking three steps and success: visible; mocked create count=' + writes.length)
   await page.goto(origin + '/patient/appointments')
   await page.getByRole('heading', { name: 'Lịch khám của tôi' }).waitFor()

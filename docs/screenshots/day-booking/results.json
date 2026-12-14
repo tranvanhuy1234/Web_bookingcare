@@ -1,0 +1,1479 @@
+{
+  "checks": [
+    {
+      "name": "single selected date 360",
+      "passed": true
+    },
+    {
+      "name": "booking-select-360 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "calendar inside viewport 360",
+      "passed": true
+    },
+    {
+      "name": "calendar-360 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "Escape closes calendar 360",
+      "passed": true
+    },
+    {
+      "name": "patient-info-360 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "confirmation-360 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "no early POST 360",
+      "passed": true
+    },
+    {
+      "name": "single selected date 390",
+      "passed": true
+    },
+    {
+      "name": "booking-select-390 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "calendar inside viewport 390",
+      "passed": true
+    },
+    {
+      "name": "calendar-390 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "Escape closes calendar 390",
+      "passed": true
+    },
+    {
+      "name": "patient-info-390 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "confirmation-390 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "no early POST 390",
+      "passed": true
+    },
+    {
+      "name": "single selected date 430",
+      "passed": true
+    },
+    {
+      "name": "booking-select-430 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "calendar inside viewport 430",
+      "passed": true
+    },
+    {
+      "name": "calendar-430 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "Escape closes calendar 430",
+      "passed": true
+    },
+    {
+      "name": "patient-info-430 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "confirmation-430 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "no early POST 430",
+      "passed": true
+    },
+    {
+      "name": "single selected date 768",
+      "passed": true
+    },
+    {
+      "name": "booking-select-768 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "calendar inside viewport 768",
+      "passed": true
+    },
+    {
+      "name": "calendar-768 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "Escape closes calendar 768",
+      "passed": true
+    },
+    {
+      "name": "patient-info-768 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "confirmation-768 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "no early POST 768",
+      "passed": true
+    },
+    {
+      "name": "single selected date 1024",
+      "passed": true
+    },
+    {
+      "name": "booking-select-1024 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "calendar inside viewport 1024",
+      "passed": true
+    },
+    {
+      "name": "calendar-1024 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "Escape closes calendar 1024",
+      "passed": true
+    },
+    {
+      "name": "patient-info-1024 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "confirmation-1024 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "no early POST 1024",
+      "passed": true
+    },
+    {
+      "name": "single selected date 1440",
+      "passed": true
+    },
+    {
+      "name": "booking-select-1440 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "calendar inside viewport 1440",
+      "passed": true
+    },
+    {
+      "name": "calendar-1440 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "Escape closes calendar 1440",
+      "passed": true
+    },
+    {
+      "name": "patient-info-1440 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "confirmation-1440 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "no early POST 1440",
+      "passed": true
+    },
+    {
+      "name": "single selected date 1920",
+      "passed": true
+    },
+    {
+      "name": "booking-select-1920 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "calendar inside viewport 1920",
+      "passed": true
+    },
+    {
+      "name": "calendar-1920 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "Escape closes calendar 1920",
+      "passed": true
+    },
+    {
+      "name": "patient-info-1920 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "confirmation-1920 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "no early POST 1920",
+      "passed": true
+    },
+    {
+      "name": "defaults to Vietnam today",
+      "passed": true
+    },
+    {
+      "name": "public-empty-390 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "next-date search is explicit",
+      "passed": true
+    },
+    {
+      "name": "public-selected-390 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "public CTA contains identifiers only",
+      "passed": true
+    },
+    {
+      "name": "public-selected-1440 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "calendar day selection clears old time",
+      "passed": true
+    },
+    {
+      "name": "old delayed date response cannot replace selected date",
+      "passed": true
+    },
+    {
+      "name": "specialty changes clear time choice",
+      "passed": true
+    },
+    {
+      "name": "public-api-error-1440 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "API error is not an empty day",
+      "passed": true
+    },
+    {
+      "name": "preflight lost slot does not POST",
+      "passed": true
+    },
+    {
+      "name": "booking-slot-lost-1440 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "reason survives lost slot",
+      "passed": true
+    },
+    {
+      "name": "POST conflict clears selection",
+      "passed": true
+    },
+    {
+      "name": "booking-network-1440 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "double confirm causes one mocked POST",
+      "passed": true
+    },
+    {
+      "name": "existing POST contract retained",
+      "passed": true
+    },
+    {
+      "name": "success opens at the top",
+      "passed": true
+    },
+    {
+      "name": "success shows real Pending status",
+      "passed": true
+    },
+    {
+      "name": "success-360 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "success-390 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "success-430 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "success-768 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "success-1024 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "success-1440 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "success-1920 has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "no runtime errors",
+      "passed": true
+    }
+  ],
+  "captures": [
+    "booking-select-360.jpg",
+    "calendar-360.jpg",
+    "patient-info-360.jpg",
+    "confirmation-360.jpg",
+    "booking-select-390.jpg",
+    "calendar-390.jpg",
+    "patient-info-390.jpg",
+    "confirmation-390.jpg",
+    "booking-select-430.jpg",
+    "calendar-430.jpg",
+    "patient-info-430.jpg",
+    "confirmation-430.jpg",
+    "booking-select-768.jpg",
+    "calendar-768.jpg",
+    "patient-info-768.jpg",
+    "confirmation-768.jpg",
+    "booking-select-1024.jpg",
+    "calendar-1024.jpg",
+    "patient-info-1024.jpg",
+    "confirmation-1024.jpg",
+    "booking-select-1440.jpg",
+    "calendar-1440.jpg",
+    "patient-info-1440.jpg",
+    "confirmation-1440.jpg",
+    "booking-select-1920.jpg",
+    "calendar-1920.jpg",
+    "patient-info-1920.jpg",
+    "confirmation-1920.jpg",
+    "public-empty-390.jpg",
+    "public-selected-390.jpg",
+    "public-selected-1440.jpg",
+    "public-api-error-1440.jpg",
+    "booking-slot-lost-1440.jpg",
+    "booking-network-1440.jpg",
+    "success-360.jpg",
+    "success-390.jpg",
+    "success-430.jpg",
+    "success-768.jpg",
+    "success-1024.jpg",
+    "success-1440.jpg",
+    "success-1920.jpg"
+  ],
+  "mockedPosts": 3,
+  "requests": [
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-12"
+    },
+    {
+      "path": "/api/doctors/1/reviews",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/rating-summary",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-12"
+    },
+    {
+      "path": "/api/doctors/1/reviews",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/rating-summary",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-dates",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-14"
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-14"
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-14"
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-14"
+    },
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/patient/appointments",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/patient/appointments",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/auth/csrf",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/notifications/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/doctors/1",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patients/me",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/conversations/unread-count",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/doctors/1/available-slots",
+      "method": "GET",
+      "date": "2026-12-13"
+    },
+    {
+      "path": "/api/patient/appointments",
+      "method": "POST",
+      "date": null
+    },
+    {
+      "path": "/api/patient/appointments/51",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patient/appointments/51",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/appointments/51/eligibility",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patient/appointments/51/history",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/chat/appointments/51/eligibility",
+      "method": "GET",
+      "date": null
+    },
+    {
+      "path": "/api/patient/appointments/51/history",
+      "method": "GET",
+      "date": null
+    }
+  ],
+  "errors": [],
+  "realApiRequests": 0,
+  "note": "ALL API/auth/Hub mocked. Not live authenticated/fullstack/SQL concurrency verification."
+}

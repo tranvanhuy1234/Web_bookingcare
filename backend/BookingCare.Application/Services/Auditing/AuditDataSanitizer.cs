@@ -17,9 +17,12 @@ public sealed class AuditDataSanitizer(AuditOptions options):IAuditDataSanitizer
     public string? CorrelationId(string? value)=>value is not null&&Regex.IsMatch(value,"^[a-fA-F0-9]{32}$")?value:null;
     public string? UserAgent(string? value)
     {
-        var text=Text(value,500);if(text is null)return null;
-        text=Regex.Replace(text,@"(?i)(Bearer|password|token|secret|cookie|authorization)\s*[:= ]\s*[^; ]+","[redacted]");
-        return Regex.Replace(text,@"[A-Za-z0-9_-]{40,}(?:\.[A-Za-z0-9_-]+)*","[redacted]");
+        if(value is null)return null;
+        var text=Text(value,500)!;
+        // UserAgent is untrusted and can carry arbitrary secrets. Keep known product/version tokens only.
+        var products=Regex.Matches(text,@"\b(Mozilla|Chrome|Chromium|Firefox|Safari|Version|Edg|Edge|OPR|Opera|curl|PostmanRuntime|okhttp)/[0-9]+(?:\.[0-9]+){0,4}\b",
+            RegexOptions.CultureInvariant|RegexOptions.IgnoreCase).Select(m=>m.Value).Distinct().Take(8).ToArray();
+        return products.Length==0?"[unrecognized user agent]":string.Join(" ",products);
     }
     public string? RequestPath(string? value)
     {
@@ -53,7 +56,7 @@ public sealed class AuditDataSanitizer(AuditOptions options):IAuditDataSanitizer
                 if(p.Value.ValueKind==JsonValueKind.Null){valid=true;}
                 else if(target==typeof(bool)&&p.Value.ValueKind is JsonValueKind.True or JsonValueKind.False){value=p.Value.GetBoolean();valid=true;}
                 else if(target.IsEnum&&p.Value.ValueKind==JsonValueKind.String&&Enum.TryParse(target,p.Value.GetString(),false,out var e)&&Enum.IsDefined(target,e!)){value=e!.ToString();valid=true;}
-                else if((target==typeof(int)||target==typeof(long)||target==typeof(decimal))&&p.Value.ValueKind==JsonValueKind.Number&&p.Value.TryGetDecimal(out var n)&&Math.Abs(n)<=1000000000000m){value=n;valid=true;}
+                else if((target==typeof(int)||target==typeof(long)||target==typeof(decimal))&&p.Value.ValueKind==JsonValueKind.Number&&p.Value.TryGetDecimal(out var n)&&n>=-1000000000000m&&n<=1000000000000m){value=n;valid=true;}
                 else if(target==typeof(string)&&p.Value.ValueKind==JsonValueKind.String){value=Text(p.Value.GetString(),100);valid=true;}
                 else if(p.Value.ValueKind==JsonValueKind.String)
                 {

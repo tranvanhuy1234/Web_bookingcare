@@ -2,7 +2,7 @@
 
 # BookingCare
 
-Hệ thống đặt lịch khám bệnh trực tuyến cho Admin, Doctor và Patient. Đã triển khai mã nguồn giai đoạn 9: Appointment Management, kế thừa Schedule Management và các module trước. Xem [Phase9Report](docs/Phase9Report.md) để biết cách sử dụng và những kiểm chứng SQL/fullstack chưa thực hiện.
+Hệ thống đặt lịch khám bệnh trực tuyến cho Admin, Doctor và Patient. Đã triển khai mã nguồn đến giai đoạn 14: Dashboard & Statistics. Xem [Phase14Report](docs/Phase14Report.md) cho tiến độ và các kiểm chứng SQL/fullstack chưa thực hiện. Các mục giai đoạn trước bên dưới là lịch sử.
 
 ## Công nghệ và cấu trúc
 
@@ -289,3 +289,27 @@ Kiểm chứng an toàn: backend524/524, frontend189/189, build/lint đạt; mod
 [Thiết kế](docs/ChatManagementDesign.md) · [18API](docs/ChatManagementAPI.md) · [SignalR](docs/ChatSignalRDesign.md) · [File](docs/ChatFileStorageDesign.md) · [Concurrency](docs/ChatConcurrencyDesign.md) · [Frontend](docs/FrontendChatManagement.md) · [Báo cáo A–R và 22 luồng manual](docs/Phase12Report.md).
 
 Các điểm dừng ở mục giai đoạn trước là lịch sử. Hiện dừng sau giai đoạn12; chưa triển khai13 Audit Log.
+
+
+## Audit Log — giai đoạn 13, tiến độ hiện tại
+
+Đã triển khai Audit Log với hai API chỉ đọc dành cho Admin và trang /admin/audit-logs: tìm theo người thực hiện/hoạt động, lọc đối tượng/ngày/kết quả/CorrelationId, phân trang và xem thay đổi trước/sau. Không có sửa/xóa/export audit.
+
+Audit thành công được lưu cùng transaction nghiệp vụ; failure được chọn dùng context độc lập sau rollback. Chỉ lưu metadata/allowlist, không mật khẩu/token/nội dung y tế/Chat/Review. Dùng bảng có sẵn, không migration mới. Audit mặc định bật; Notification worker/email vẫn tắt.
+
+Kiểm thử an toàn: backend633/633, frontend215/215, build/lint đạt. SQL metadata đã đọc; ghi/rollback/identity/concurrency SQL và fullstack thực chưa kiểm chứng. Chỉ preview mock, không dữ liệu thử trên database chính.
+
+[Tổng quan](docs/AuditLogManagementDesign.md) · [Hai API](docs/AuditLogAPI.md) · [Interceptor/transaction](docs/AuditInterceptorDesign.md) · [Bảo mật](docs/AuditSecurityDesign.md) · [Frontend](docs/FrontendAuditLogManagement.md) · [Báo cáo A–Q](docs/Phase13Report.md).
+
+Chạy backend và frontend theo hướng dẫn hiện có. Admin dùng menu Nhật ký hoạt động; nút Xem hoạt động cùng Request áp dụng CorrelationId. Không tự đăng nhập/tạo dữ liệu để smoke khi chưa xác định dữ liệu được phép. Hiện dừng ở13, chưa triển khai14.
+
+
+## Dashboard & Statistics — giai đoạn 14
+
+Các trang /admin, /doctor và /patient đã có Dashboard thật từ API: lọc ngày khám, trạng thái, xu hướng ngày/tháng, top10chuyên khoa và top5lịch sắp tới. Admin có current counts toàn hệ thống; Doctor/Patient chỉ xem dữ liệu hồ sơ của mình. Có biểu đồ và bảng số liệu, preset7/30/90ngày, refresh và link quản lý.
+
+Ba GET mới: /api/admin/dashboard, /api/doctor/dashboard, /api/patient/dashboard. Không schema/migration hoặc dữ liệu mẫu mới; không coi phí khám là doanh thu đã thu.
+
+Bộ safe: backend670/670, frontend232/232, build/lint đạt. Chưa kiểm chứng aggregate có dữ liệu thật hoặc fullstack có đăng nhập. [Thiết kế](docs/DashboardStatisticsDesign.md) · [API](docs/DashboardAPI.md) · [Frontend](docs/FrontendDashboard.md) · [Báo cáo](docs/Phase14Report.md).
+
+Phạm vi dựa trên kiến trúc hiện có vì chưa có prompt chi tiết riêng giai đoạn14. Hiện dừng14, chưa15.

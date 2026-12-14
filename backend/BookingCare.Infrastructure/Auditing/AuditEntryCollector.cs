@@ -14,7 +14,7 @@ using Microsoft.EntityFrameworkCore.ChangeTracking;
 namespace BookingCare.Infrastructure.Auditing;
 public sealed class AuditEntryCollector(IAuditEventBuffer writer,AuditOptions options):IAuditEntryCollector
 {
-    private sealed record Pending(EntityEntry Entry,string Entity,string Action,string? Old,string? Next);
+    private sealed record Pending(EntityEntry Entry,string Entity,string Action,string? Old,Dictionary<string,object?>? Next,string[] GeneratedFields);
     private readonly List<Pending> pending=[];
     private static readonly JsonSerializerOptions Json=new(){Converters={new JsonStringEnumConverter()}};
     public bool HasPending=>pending.Count>0;
@@ -63,8 +63,9 @@ public sealed class AuditEntryCollector(IAuditEventBuffer writer,AuditOptions op
             }
             action=writer.Description(e.Entity)??action;
             var old=e.State==EntityState.Added||unknown?null:JsonSerializer.Serialize(Values(true),Json);
-            var next=e.State==EntityState.Deleted?null:JsonSerializer.Serialize(Values(false),Json);
-            pending.Add(new(e,name,action,old,next));
+            var next=e.State==EntityState.Deleted?null:Values(false);
+            var generated=fields.Where(f=>e.Property(f).IsTemporary).ToArray();
+            pending.Add(new(e,name,action,old,next,generated));
         }
     }
     public void CompleteSave()
@@ -77,7 +78,8 @@ public sealed class AuditEntryCollector(IAuditEventBuffer writer,AuditOptions op
                 throw new InvalidOperationException("Audit identity unresolved.");
             var id=values.Length==1?Convert.ToString(values[0].CurrentValue,CultureInfo.InvariantCulture):
                 string.Join("|",values.Select(v=>v.Metadata.Name+":"+Convert.ToString(v.CurrentValue,CultureInfo.InvariantCulture)));
-            writer.Stage(new(p.Action,p.Entity,id,p.Old,p.Next));
+            if(p.Next is not null)foreach(var field in p.GeneratedFields){var value=p.Entry.Property(field);if(value.IsTemporary)throw new InvalidOperationException("Audit relationship identity unresolved.");p.Next[field]=value.CurrentValue;}
+            writer.Stage(new(p.Action,p.Entity,id,p.Old,p.Next is null?null:JsonSerializer.Serialize(p.Next,Json)));
         }
         pending.Clear();
     }

@@ -1,2 +1,3 @@
-import RoleDashboard from '../account/RoleDashboard.jsx'
-export default function DoctorDashboard() { return <RoleDashboard role="Doctor" /> }
+import { lazy, Suspense } from 'react'
+const DashboardPage = lazy(() => import('../../components/dashboard/DashboardPage.jsx'))
+export default function DoctorDashboard() { return <Suspense fallback={<p role="status">Đang tải tổng quan…</p>}><DashboardPage role="doctor" /></Suspense> }

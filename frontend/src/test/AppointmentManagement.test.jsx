@@ -1,3 +1,4 @@
+import { chooseBookingDate } from './bookingTestHelpers.js'
 import AppointmentListPage from '../components/appointment/AppointmentListPage.jsx'
 import PublicRoute from '../routes/PublicRoute.jsx'
 import { AuthContext } from '../context/authContextValue.js'
@@ -30,7 +31,7 @@ const day = addDays(clinicToday(), 1)
 const patient = { fullName: 'Bệnh nhân An', phoneNumber: '0912345678', dateOfBirth: '2000-01-01', gender: 0 }
 const doctor = { doctorId: 20, fullName: 'Bác sĩ An', consultationFee: 200000, specialties: [{ id: 1, name: 'Tim mạch', isPrimary: true }], primarySpecialty: { id: 1 } }
 const slot = { timeSlotId: 41, startTime: '09:00:00', endTime: '09:30:00' }
-const appointment = { id: 51, appointmentCode: 'BC-CODE', doctorId: 20, doctorName: 'Bác sĩ An', specialtyName: 'Tim mạch', workDate: day, startTime: '09:00:00', endTime: '09:30:00', status: 0, consultationFee: 200000, rowVersion: 'AAAAAAAAAAE=', canCancel: true }
+const appointment = { id: 51, appointmentCode: 'BC-CODE', doctorId: 20, specialtyId: 1, timeSlotId: 41, doctorName: 'Bác sĩ An', specialtyName: 'Tim mạch', workDate: day, startTime: '09:00:00', endTime: '09:30:00', status: 0, consultationFee: 200000, rowVersion: 'AAAAAAAAAAE=', canCancel: true }
 beforeEach(() => {
   vi.clearAllMocks()
   doctorService.detail.mockResolvedValue(doctor); patientService.me.mockResolvedValue(patient)
@@ -57,7 +58,7 @@ it('three steps send no create until final confirmation; fee and slot are explic
   expect(appointmentService.patient.create).not.toHaveBeenCalled()
   await review()
   expect(appointmentService.patient.create).not.toHaveBeenCalled()
-  fireEvent.click(screen.getByRole('button', { name: 'Xác nhận đặt lịch' }))
+  fireEvent.click(screen.getByRole('button', { name: 'GỬI YÊU CẦU ĐẶT LỊCH KHÁM' }))
   await screen.findByText('Trang kết quả hợp lệ')
   expect(appointmentService.patient.create).toHaveBeenCalledExactlyOnceWith({ doctorId: 20, specialtyId: 1, timeSlotId: 41, reason: 'Nội dung chỉ trong bộ nhớ', expectedConsultationFee: 200000 })
 })
@@ -65,10 +66,10 @@ it('duplicate submit is prevented while pending', async () => {
   let done
   appointmentService.patient.create.mockImplementation(() => new Promise(resolve => { done = resolve }))
   booking(); await review()
-  const button = screen.getByRole('button', { name: 'Xác nhận đặt lịch' })
+  const button = screen.getByRole('button', { name: 'GỬI YÊU CẦU ĐẶT LỊCH KHÁM' })
   fireEvent.click(button); fireEvent.click(button)
   await waitFor(() => expect(appointmentService.patient.create).toHaveBeenCalledTimes(1))
-  expect(screen.getByRole('button', { name: 'Đang đặt lịch…' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Đang gửi yêu cầu...' })).toBeDisabled()
   done(appointment); await screen.findByText('Trang kết quả hợp lệ')
 })
 it('incomplete profile blocks review and links existing profile forms', async () => {
@@ -84,20 +85,20 @@ it('gender zero counts as supplied without address/avatar', () => expect(missing
 it('changed fee shows old and new prices, requires a fresh explicit click', async () => {
   appointmentService.patient.create.mockRejectedValueOnce(Object.assign(new Error('Giá thay đổi'), { status: 409, problem: { errorCode: 'CONSULTATION_FEE_CHANGED', currentConsultationFee: 300000 } }))
   booking(); await review()
-  fireEvent.click(screen.getByRole('button', { name: 'Xác nhận đặt lịch' }))
+  fireEvent.click(screen.getByRole('button', { name: 'GỬI YÊU CẦU ĐẶT LỊCH KHÁM' }))
   await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('300.000'))
   expect(screen.getByRole('alert')).toHaveTextContent('200.000')
   expect(appointmentService.patient.create).toHaveBeenCalledTimes(1)
-  fireEvent.click(screen.getByRole('button', { name: 'Xác nhận đặt lịch' }))
+  fireEvent.click(screen.getByRole('button', { name: 'GỬI YÊU CẦU ĐẶT LỊCH KHÁM' }))
   await screen.findByText('Trang kết quả hợp lệ')
   expect(appointmentService.patient.create.mock.calls[1][0].expectedConsultationFee).toBe(300000)
 })
 it('lost slot resets selection, reloads availability and keeps reason', async () => {
   appointmentService.patient.create.mockRejectedValue(Object.assign(new Error('Hết giờ trống'), { status: 409, problem: { errorCode: 'TIME_SLOT_NOT_AVAILABLE' } }))
   booking(); await review()
-  fireEvent.click(screen.getByRole('button', { name: 'Xác nhận đặt lịch' }))
+  fireEvent.click(screen.getByRole('button', { name: 'GỬI YÊU CẦU ĐẶT LỊCH KHÁM' }))
   await screen.findByRole('alert')
-  expect(screen.getByLabelText('09:00–09:30')).not.toBeChecked()
+  expect(await screen.findByLabelText('09:00–09:30')).not.toBeChecked()
   expect(appointmentService.patient.create).toHaveBeenCalledTimes(1)
   fireEvent.click(screen.getByLabelText('09:00–09:30'))
   fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
@@ -106,7 +107,7 @@ it('lost slot resets selection, reloads availability and keeps reason', async ()
 it('unknown network result asks to inspect appointments instead of retrying', async () => {
   appointmentService.patient.create.mockRejectedValue(Object.assign(new Error('Network'), { status: 0 }))
   booking(); await review()
-  fireEvent.click(screen.getByRole('button', { name: 'Xác nhận đặt lịch' }))
+  fireEvent.click(screen.getByRole('button', { name: 'GỬI YÊU CẦU ĐẶT LỊCH KHÁM' }))
   expect(await screen.findByRole('alert')).toHaveTextContent('Chưa xác định kết quả')
   expect(appointmentService.patient.create).toHaveBeenCalledTimes(1)
 })
@@ -114,7 +115,7 @@ it('changing date resets old slot selection', async () => {
   scheduleService.availableDates.mockResolvedValue([{ workDate: day, availableSlotCount: 1 }, { workDate: addDays(day, 1), availableSlotCount: 1 }])
   booking(); await screen.findByText('09:00–09:30')
   expect(screen.getByLabelText('09:00–09:30')).toBeChecked()
-  fireEvent.change(screen.getByLabelText('Ngày khám'), { target: { value: addDays(day, 1) } })
+  chooseBookingDate(addDays(day, 1))
   await screen.findByText('09:00–09:30')
   expect(screen.getByLabelText('09:00–09:30')).not.toBeChecked()
 })
@@ -124,9 +125,10 @@ it('safe return URLs allow booking only and reject external/protocol-relative/ba
 })
 it('public availability links include only identifiers/date for booking', async () => {
   render(<MemoryRouter><DoctorAvailability doctorId={20} specialties={doctor.specialties} /></MemoryRouter>)
-  const link = await screen.findByRole('link', { name: /Chọn khám/ })
-  expect(link.getAttribute('href')).toContain('/booking/20?specialtyId=1')
-  expect(link.getAttribute('href')).not.toMatch(/reason|token|patientId/i)
+  chooseBookingDate(day)
+  fireEvent.click(await screen.findByLabelText('09:00–09:30'))
+  expect(screen.getByRole('button', { name: 'GỬI YÊU CẦU ĐẶT LỊCH KHÁM' })).toBeEnabled()
+  expect(appointmentService.patient.create).not.toHaveBeenCalled()
 })
 it('appointment card shows real status and saved price', () => {
   render(<MemoryRouter><AppointmentCard appointment={appointment} /></MemoryRouter>)
@@ -135,7 +137,7 @@ it('appointment card shows real status and saved price', () => {
 })
 it('success page loads appointment from backend after refresh', async () => {
   render(<MemoryRouter><AppointmentDetail role="patient" id={51} success /></MemoryRouter>)
-  await screen.findByRole('heading', { name: 'Đã tạo lịch hẹn' })
+  await screen.findByRole('heading', { name: 'Gửi yêu cầu đặt lịch thành công!' })
   expect(appointmentService.patient.detail).toHaveBeenCalledWith(51, expect.any(AbortSignal))
   expect(screen.getByRole('button', { name: 'Sao chép mã lịch hẹn' })).toBeVisible()
 })

@@ -8,7 +8,7 @@ export default function SpecialtyDetailPage() {
   if (state.error) return <main><h1>{state.error.status === 404 ? 'Không tìm thấy chuyên khoa' : 'Không thể tải chuyên khoa'}</h1><p role="alert">{state.error.message}</p><Link to="/specialties">Danh sách chuyên khoa</Link></main>
   const s = state.data
   return <main className="specialty-page"><p className="breadcrumb"><Link to="/">Trang chủ</Link> / <Link to="/specialties">Chuyên khoa</Link> / {s.name}</p>
-    <h1>{s.name}</h1><SpecialtyImage specialty={s} className="detail-image" /><p className="plain-description">{s.description || 'Thông tin mô tả đang được cập nhật.'}</p>
-    <p>{s.doctorCount} bác sĩ đang hoạt động trong chuyên khoa. Số lượng này không thể hiện số lịch khám còn trống.</p><DoctorSection key={s.id} specialtyId={s.id} /></main>
+    <div className="bc-specialty-overview"><div><p className="eyebrow">CHUYÊN KHOA KHÁM BỆNH</p><h1>{s.name}</h1><p className="plain-description">{s.description || 'Thông tin mô tả đang được cập nhật.'}</p><a className="bc-inline-link" href="#bac-si-chuyen-khoa">Xem bác sĩ thuộc chuyên khoa →</a></div><SpecialtyImage specialty={s} className="detail-image" /></div>
+    <p>{s.doctorCount} bác sĩ đang hoạt động trong chuyên khoa. Số lượng này không thể hiện số lịch khám còn trống.</p><div id="bac-si-chuyen-khoa"><DoctorSection key={s.id} specialtyId={s.id} /></div></main>
 }
 

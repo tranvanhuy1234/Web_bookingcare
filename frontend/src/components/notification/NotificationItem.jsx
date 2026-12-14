@@ -1,3 +1,4 @@
+import Icon from '../ui/Icon.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
@@ -23,7 +24,7 @@ export default function NotificationItem({ notification: n, onOpened }) {
     finally { lock.current = false; if (mounted.current) setBusy(false) }
   }
   return <article className={'notification-item ' + (n.isRead ? 'read' : 'unread')}><p className="notification-read-label">{n.isRead ? 'Đã đọc' : 'Chưa đọc'}</p>
-    <button className="notification-open" disabled={busy} onClick={open}><span className="notification-type" aria-label={notificationTypes[n.type] || 'Thông báo'}>{['＋', '✓', '×', '!', '◷', '↻', '✓', '✉', '☆', 'ⓘ'][n.type] || 'ⓘ'}</span><strong>{n.title}</strong><span>{n.content}</span></button>
+    <button className="notification-open" disabled={busy} onClick={open}><span className="notification-type" aria-label={notificationTypes[n.type] || 'Thông báo'}><Icon name={['calendar','check','close','info','clock','refresh','check','chat','star','info'][n.type] || 'bell'} size={18} /></span><strong>{n.title}</strong><span>{n.content}</span></button>
     <small>{clinicTimestamp(n.publishedAt)}</small>{error && <p role="alert">{error}</p>}
   </article>
 }

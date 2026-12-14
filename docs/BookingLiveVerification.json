@@ -1,0 +1,122 @@
+﻿{
+    "approved":  {
+                     "doctorId":  1,
+                     "workDate":  "2026-12-14",
+                     "startTime":  "09:00:00",
+                     "endTime":  "09:30:00",
+                     "fee":  200000,
+                     "reason":  "Kiểm chứng chức năng đặt lịch"
+                 },
+    "checks":  [
+                   {
+                       "name":  "real login accepted",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "real login accepted",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "patient profile complete without modification",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "approved doctor and specialty verified through real API",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "operator-prepared slot matches public API",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "real login accepted",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "patient profile complete without modification",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "approved doctor and specialty verified through real API",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "operator-prepared slot matches public API",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "real public request CTA enabled",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "no appointment POST before final confirmation",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "real create response matches approved case",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "real POST displays success toast",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "real result remains Pending",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "real appointment visible in patient list without F5",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "real booked slot absent from public availability",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "returning to doctor cannot select booked slot",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "only one real appointment POST",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "no browser runtime errors",
+                       "passed":  true
+                   }
+               ],
+    "realAppointmentPostCount":  1,
+    "scheduleAttempted":  true,
+    "appointmentAttempted":  true,
+    "lastError":  null,
+    "setupReconciliation":  "SQL compile failure before statements. SELECT verified ScheduleCount=0 and DOB/Gender still NULL before retry with the correct Patients.IsActive column.",
+    "dataPreparationSource":  "Explicitly authorized SQL operator setup; Appointment will be created through authenticated API.",
+    "scheduleId":  1,
+    "timeSlotId":  1,
+    "profileTestData":  {
+                            "patientId":  10,
+                            "onlyMissingGender":  2,
+                            "existingPhoneAndOtherFieldsPreserved":  true,
+                            "onlyMissingDateOfBirth":  "2000-01-01"
+                        },
+    "specialtyId":  1,
+    "appointmentHttpStatus":  201,
+    "appointmentId":  1,
+    "appointmentCode":  "BC-20261214-RJRT6GOO",
+    "status":  0,
+    "completed":  true,
+    "errors":  [
+
+               ],
+    "previousDiagnosticIssue":  "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel(\u002709:00–09:30\u0027, { exact: true }) to be visible\u001b[22m\n",
+    "databaseReadVerification":  {
+                                     "notificationsAwaitingPublish":  2,
+                                     "unchangedRoles":  [
+                                                            "Patient"
+                                                        ],
+                                     "matchingAppointments":  1,
+                                     "notificationsForAppointment":  2,
+                                     "sameSlotActiveAppointments":  1,
+                                     "storedStatus":  0
+                                 }
+}

@@ -1,0 +1,29 @@
+{
+  "phase": "profile-diagnostic-fixed",
+  "mode": "ALL API/AUTH/HUB MOCKED",
+  "results": [
+    {
+      "role": "Patient",
+      "path": "/account/profile",
+      "actualPath": "/account/profile",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Hồ sơ cá nhân",
+      "body": 899,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/account/profile",
+      "actualPath": "/account/profile",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Hồ sơ cá nhân",
+      "body": 1036,
+      "errors": []
+    }
+  ],
+  "failures": []
+}

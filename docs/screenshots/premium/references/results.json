@@ -1,0 +1,32 @@
+[
+  {
+    "name": "medpro",
+    "url": "https://medpro.vn/",
+    "title": "Medpro - Đặt khám nhanh tại 500+ Cơ sở Y tế và 2500+ Bác sĩ",
+    "captured": true
+  },
+  {
+    "name": "docosan",
+    "url": "https://www.docosan.com/",
+    "title": "Docosan - Doctor có sẵn | Đặt lịch khám & Khám online",
+    "captured": true
+  },
+  {
+    "name": "zocdoc",
+    "url": "https://www.zocdoc.com/",
+    "captured": false,
+    "error": "page.goto: Timeout 12000ms exceeded."
+  },
+  {
+    "name": "practo",
+    "url": "https://www.practo.com/",
+    "title": "Access Denied",
+    "captured": true
+  },
+  {
+    "name": "vinmec",
+    "url": "https://www.vinmec.com/",
+    "title": "Hệ thống bệnh viện quốc tế Vinmec | Vinmec",
+    "captured": true
+  }
+]

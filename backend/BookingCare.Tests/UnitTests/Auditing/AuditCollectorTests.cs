@@ -46,6 +46,15 @@ public sealed class AuditCollectorTests
         using var db=Db();var u=new User{FullName="Private"};db.Add(u);var(c,b)=New();c.Capture(db);Assert.Empty(b.Pending);
         db.Entry(u).Property(x=>x.Id).CurrentValue=345;db.Entry(u).Property(x=>x.Id).IsTemporary=false;c.CompleteSave();Assert.Equal("345",Assert.Single(b.Pending).EntityId);
     }
+    [Fact]public void Generated_relationship_keys_are_refreshed_after_save()
+    {
+        using var db=Db();var user=new User();var profile=new Patient{User=user,IsActive=true};db.Add(profile);
+        var(c,b)=New();c.Capture(db);
+        db.Entry(user).Property(x=>x.Id).CurrentValue=500;db.Entry(user).Property(x=>x.Id).IsTemporary=false;
+        db.Entry(profile).Property(x=>x.Id).CurrentValue=600;db.Entry(profile).Property(x=>x.Id).IsTemporary=false;
+        db.ChangeTracker.DetectChanges();c.CompleteSave();
+        var p=Assert.Single(b.Pending,x=>x.EntityName=="Patient");Assert.Contains("\"UserId\":500",p.NewValues);Assert.DoesNotContain("-214",p.NewValues);
+    }
     [Fact]public void Unresolved_generated_identity_is_rejected()
     {
         using var db=Db();db.Add(new User());var(c,b)=New();c.Capture(db);Assert.Throws<InvalidOperationException>(()=>c.CompleteSave());Assert.Empty(b.Pending);

@@ -1,0 +1,5 @@
+[
+  {"name":"Bác sĩ An Minh (Mẫu)","email":"demo.doctor.noi@bookingcare.invalid","specialty":"Nội tổng quát","slug":"noi-tong-quat","photoId":"5722163","avatarFile":"d0c00000000000000000000000000001.png","fee":200000},
+  {"name":"Bác sĩ Hải Anh (Mẫu)","email":"demo.doctor.tim@bookingcare.invalid","specialty":"Tim mạch","slug":"tim-mach","photoId":"5214964","avatarFile":"d0c00000000000000000000000000002.png","fee":250000},
+  {"name":"Bác sĩ Thu An (Mẫu)","email":"demo.doctor.nhi@bookingcare.invalid","specialty":"Nhi khoa","slug":"nhi-khoa","photoId":"5234486","avatarFile":"d0c00000000000000000000000000003.png","fee":200000}
+]

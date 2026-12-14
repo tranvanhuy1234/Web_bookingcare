@@ -22,7 +22,7 @@ public sealed class AuditLogWriter(IAuditLogRepository repository,IAuditContextA
             EntityId=sanitizer.EntityId(id),OldValues=sanitizer.Snapshot(e.EntityName,e.OldValues),NewValues=sanitizer.Snapshot(e.EntityName,e.NewValues),
             IsSuccess=e.IsSuccess,StatusCode=e.StatusCode,CreatedAt=time.GetUtcNow().UtcDateTime,CorrelationId=sanitizer.CorrelationId(c.CorrelationId),
             IpAddress=options.IncludeIpAddress&&System.Net.IPAddress.TryParse(c.IpAddress,out var ip)?ip.ToString():null,
-            UserAgent=options.IncludeUserAgent?sanitizer.UserAgent(c.UserAgent):null,RequestPath=sanitizer.RequestPath(c.RequestPath),HttpMethod=sanitizer.Text(c.HttpMethod,10)};
+            UserAgent=options.IncludeUserAgent?sanitizer.UserAgent(c.UserAgent):null,RequestPath=sanitizer.RequestPath(c.RequestPath),HttpMethod=new[]{"GET","POST","PUT","PATCH","DELETE","OPTIONS","HEAD"}.Contains(c.HttpMethod)?c.HttpMethod:null};
     }
     // Owner (UnitOfWork) supplies the active transaction; this writer never SaveChanges/commits.
     public async Task FlushAsync(CancellationToken ct=default)

@@ -1,0 +1,52 @@
+{
+  "phase": "profile-diagnostic",
+  "mode": "ALL API/AUTH/HUB MOCKED",
+  "results": [
+    {
+      "role": "Patient",
+      "path": "/account/profile",
+      "actualPath": "/login",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 897,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/account/profile",
+      "actualPath": "/login",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 1150,
+      "errors": []
+    }
+  ],
+  "failures": [
+    {
+      "role": "Patient",
+      "path": "/account/profile",
+      "actualPath": "/login",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 897,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/account/profile",
+      "actualPath": "/login",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 1150,
+      "errors": []
+    }
+  ]
+}

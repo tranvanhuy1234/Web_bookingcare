@@ -1,5 +1,3 @@
-import { Link, Outlet } from 'react-router-dom'
-export default function PatientLayout() {
-  return <div><nav className="account-nav"><Link to="/patient">Khu vực bệnh nhân</Link><Link to="/patient/appointments">Lịch khám</Link><Link to="/patient/profile">Hồ sơ bệnh nhân</Link><Link to="/patient/reviews">Đánh giá</Link><Link to="/chat">Tin nhắn</Link><Link to="/notifications">Thông báo</Link><Link to="/account/profile">Thông tin tài khoản</Link></nav><Outlet /></div>
-}
-
+import WorkspaceLayout from './WorkspaceLayout.jsx'
+const links=[['/patient','Khu vực bệnh nhân','grid'],['/patient/appointments','Lịch khám','calendar'],['/patient/profile','Hồ sơ bệnh nhân','user'],['/patient/reviews','Đánh giá','star'],['/chat','Tin nhắn','chat'],['/notifications','Thông báo','bell'],['/account/profile','Thông tin tài khoản','user']]
+export default function PatientLayout(){return <WorkspaceLayout title="Bệnh nhân" links={links}/>}

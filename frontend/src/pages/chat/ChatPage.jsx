@@ -1,3 +1,4 @@
+import Icon from '../../components/ui/Icon.jsx'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useChat } from '../../hooks/useChat.js'
@@ -15,5 +16,5 @@ function ChatWindow() {
 export default function ChatPage() {
   const c = useChat(), { conversationId } = useParams(), { openConversation } = c
   useEffect(() => { openConversation(conversationId || null); return () => openConversation(null) }, [conversationId, openConversation])
-  return <main className={'chat-layout ' + (conversationId ? 'conversation-open' : '')}><ConversationList />{conversationId ? c.detail ? <ChatWindow key={conversationId} /> : <section className="chat-empty"><p role={c.error ? 'alert' : 'status'}>{c.error || 'Đang tải cuộc trò chuyện…'}</p><button onClick={c.sync}>Thử lại</button></section> : <section className="chat-empty"><h2>Trao đổi về lịch khám</h2><p>Chọn cuộc trò chuyện hoặc mở Chat từ chi tiết lịch hẹn.</p></section>}</main>
+  return <main className={'chat-layout ' + (conversationId ? 'conversation-open' : '')}><ConversationList />{conversationId ? c.detail ? <ChatWindow key={conversationId} /> : <section className="chat-empty"><p role={c.error ? 'alert' : 'status'}>{c.error || 'Đang tải cuộc trò chuyện…'}</p><button onClick={c.sync}>Thử lại</button></section> : <section className="chat-empty"><Icon name="chat" size={56} /><h2>Trao đổi về lịch khám</h2><p>Chọn cuộc trò chuyện hoặc mở Chat từ chi tiết lịch hẹn.</p></section>}</main>
 }

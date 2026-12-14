@@ -1,0 +1,79 @@
+BOOKINGCARE — PHASE13 SAFE VERIFICATION
+Date 11/12/2026, GMT+7. Workspace D:\datlichkhambenh.
+Git repository now exists; historical no-Git reports refer to earlier state.
+No init/stage/reset/commit/push. Working changes retained.
+
+Executed:
+dotnet build backend/BookingCare.sln --no-restore -c Release
+  PASS 0 warnings / 0 errors.
+dotnet test backend/BookingCare.Tests --no-build -c Release --logger "trx;LogFileName=Phase13Safe.trx"
+  PASS 633/633, failed0, skipped0 WITH SAFE DEFAULT FILTER.
+  613 UnitTests namespace +20existing metadata/DI cases.
+  109 Auditing cases compared with Phase12 baseline524.
+  TRX backend/BookingCare.Tests/TestResults/Phase13Safe.trx.
+  SQL integration excluded; always-Skip attributes/disabled fixture retained.
+npm.cmd test -- --reporter=dot (frontend)
+  PASS 215/215, 25 files;26new Audit cases.
+  Existing ScheduleManagement fixture warning: duplicate React key20.
+npm.cmd run lint
+  PASS 0warnings.
+npm.cmd run build
+  PASS; indexJS497.35kB/gzip140.94; Auditlazy10.03/3.59; CSS20.67/5.40.
+dotnet ef migrations has-pending-model-changes --project backend/BookingCare.Infrastructure --startup-project backend/BookingCare.API --no-build --configuration Release
+  No changes have been made to the model since the last migration.
+Protected baseline18migration/designer/snapshot/SQL hashes unchanged.
+
+Audit tests:
+  Sanitization of password/token/PII/medical/chat/review fields and unknown future properties,
+  typed values, invalid/oversize/deep JSON and omission marker, numeric/composite IDs,
+  untrusted UserAgent/path/correlation, changedfields without private values;
+  Added/Modified/Deleted/softdelete/restore/activation, no timestamp noise,
+  identity and FK fixup after save, no temporary IDs, schedule aggregate/block,
+  semantic overrides, append-only even disabled, no message/token/notification-read/dispatch noise;
+  Writer add-only, actor/anonymous/system/context, deferred ID, boundedbuffer;
+  Adminguard/querydate/page/sort/detail404/historicalresanitization;
+  Failurerollback-before-independent-store, no change auth outcome on auditfailure,
+  tokenreplaydedup, selected-noise exclusion, boundedflood, trustedprincipal/IP/routecontext;
+  FakeADO transaction ownership/rollback/auditfailure/explicit-eventcommit/no pending businesssave;
+  Auth login/lockout/refreshrotation/replay/logout/all/revoke/passwordchange;
+  SQL translation bounded detail CASE/LEN, filters/search/order/page without connection.
+
+Temporary API localhost5002:
+  ASPNETCORE_ENVIRONMENT=Development
+  Audit__Enabled=false (EXPLICIT PROCESS-ONLY OVERRIDE, default appsettings remains true)
+  Notification__EnableHostedWorkers=false, Notification__EnableEmailNotifications=false.
+  Windows identity launch; no test login/refresh/authenticated writes.
+  Startup warning confirms audit disabled.
+  Swagger exactly2auditpaths/2GET, no mutation endpoints.
+  GET /api/admin/audit-logs ->401, X-Correlation-ID present32hex.
+  GET /api/admin/audit-logs/9007199254740993 ->401, X-Correlation-ID present32hex.
+  /api/health Healthy.
+  Temporary host stopped; existing Vite process retained, no bypass-lock/restart.
+
+SQL READ ONLY via Windows identity:
+  19business tables excluding existing sysdiagrams/__EFMigrationsHistory,8migrations.
+  AuditLogs0, Messages0, Appointments0.
+  AuditLogs16columns: IdBIGINT, UserIdINTnullable, ActionNVARCHAR100required,
+  EntityName/EntityIdNVARCHAR100nullable, Old/NewNVARCHARMAXnullable,
+  IpNVARCHAR45, UserAgent/RequestPathNVARCHAR500, HttpMethodNVARCHAR10,
+  StatusCodeINTnullable, IsSuccessBITrequired, CorrelationNVARCHAR100, CreatedAtDATETIME2.
+  PK_AuditLogs, IX_AuditLogs_UserId_CreatedAt, IX_AuditLogs_EntityName_EntityId.
+  FK_AuditLogs_Users_UserId NO_ACTION.
+  No migration/index/column/seed/data writes, no cleanup.
+
+node scripts/Preview-AuditUI.mjs
+  ALL API/AUTH/HUB MOCKED, installed Chromium only.
+  Bigint detail, safe diff, correlation filter, Patient route403 PASS.
+  Mobile390x844/desktop1440x900 overflowfalse; forbiddenWrites[], runtimeErrors[].
+  No real auth/audit/business data/SQL/SMTP/file writes.
+
+Not executed/proven:
+  Real SQL business+audit atomicity/rollback/generatedID/FK/dedup/races,
+  independent failure durability under SQL failure or cancellation,
+  real authenticated HTTP/SignalR/fullstack E2E.
+  14manual flows in Phase13Report require authorized data; not claimed passed.
+
+No new DB/container/SQLite/backup/package/browser/filelog/worker or retention.
+No delete of existing DB/storage/log/dependencies/artifacts.
+Audit enabled by default; worker/email remain false.
+Stop after13, no Phase14 work.

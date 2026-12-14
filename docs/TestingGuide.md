@@ -79,3 +79,23 @@ Safe default hiện tại524/524 backend, gồm99case Chat mới; frontend189/18
 scripts/Preview-ChatUI.mjs chặn toàn bộ API/auth/Hub, chỉ dùng Chromium đã cài; không chạy launcher E2E bị guard hoặc tải browser. Preview đạt send/mute/archive/bigint/mobile/desktop, không đồng nghĩa authenticated SignalR/fullstack. Worker/emailfalse, không gửi SMTP hay tạo dữ liệu/chat/tài khoản thật.
 
 Các22luồng manual có ghi được liệt kê rõ là chưa chạy trong Phase12Report.md. Chỉ chạy khi người dùng cho phép dữ liệu/recipient cụ thể; vẫn không tự tạo DBtest, reset, migration hoặc đổi clock. Không xóa private storage/orphan chưa rõ kết quả commit. Chi tiết bằng chứng Phase12Verification.txt. Dừng12, chưa13.
+
+
+## Giai đoạn 13 — Audit Log
+
+Bộ safe hiện tại: backend633/633 (613UnitTests +20metadata/DI), trong đó109case Auditing; frontend215/215 trong25files,26case Audit mới. Build Release và frontend build/lint đạt. SqlServerFact/Theory vẫn always-Skip và fixture không mở DB; default filter loại SQLintegration, không diễn giải 0skipped là đã chạy SQL.
+
+AuditTransactionTests dùng connection/transaction giả, suppressedSaveChanges trong bộ nhớ, không SQL engine/SQLite/file. ChangeTracker/ToQueryString chứng minh capture/translation, không atomicity SQL thực. Không tự chạy login/refresh hoặc Admin unauthorized request khi Audit bật trên database thật vì có thể phát sinh audit.
+
+Host smoke dùng process-only Audit__Enabled=false, Notification__EnableHostedWorkers=false và Notification__EnableEmailNotifications=false; startup cảnh báo, cấu hình appsettings mặc định Audit=true không đổi. Hai GET401/Correlation và Swagger/Health đã kiểm tra; không authenticated/fullstack claim.
+
+Preview-AuditUI.mjs chặn toàn bộ API/auth/Hub, Chromium có sẵn, không launcher E2E bị guard. 14luồng manual trong Phase13Report.md còn chờ dữ liệu được phép; không tạo audit giả/DBtest, không reset/retention/delete. Chi tiết Phase13Verification.txt. Hiện dừng13, chưa14.
+
+
+## Giai đoạn 14 — Dashboard
+
+Safe default670/670 backend (37Dashboard cases), frontend232/232/27files (17cases mới), build/lint đạt. Fake/metadata kiểm tra scope, role, date, formula, zero-fill và production query translation, không mở SQL.
+
+Preview-DashboardUI.mjs intercept mọi API/auth/Hub, Chromium hiện có, ba role/mobile/desktop/filters/table, không fullstack. Smoke host5002 process-only Audit__Enabled=false và worker/emailfalse, ba GET401/Swagger/Health; no real login/refresh hoặc mainDBwrites.
+
+SQL chỉ SELECT số bảng/migration/rows, không thêm Appointment giả. Aggregate populated dataset/load/authenticated HTTP còn chưa kiểm chứng. Xem Phase14Verification.txt và manual flows Phase14Report.md. Dừng14, không tự triển khai15.

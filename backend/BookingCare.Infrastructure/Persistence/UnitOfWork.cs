@@ -69,7 +69,13 @@ public sealed class UnitOfWork(AppDbContext context,IAuditEntryCollector? auditE
     {
         EnsureUsable();
         var transaction = _transaction ?? throw new InvalidOperationException("Không có transaction đang hoạt động.");
-        if(audit?.HasPending==true)await SaveChangesAsync(cancellationToken);
+        if(audit?.HasPending==true)
+        {
+            // Flush explicit audit events after set-based writes; never save pending business changes.
+            if(context.ChangeTracker.HasChanges())throw new InvalidOperationException("Save business changes before Commit.");
+            try { await audit.FlushAsync(cancellationToken);await context.SaveChangesAsync(cancellationToken); }
+            catch(Exception original){await AbortAsync(original);throw;}
+        }
         if (context.ChangeTracker.HasChanges())
             throw new InvalidOperationException("Còn thay đổi chưa lưu. Hãy gọi SaveChangesAsync trước Commit.");
 

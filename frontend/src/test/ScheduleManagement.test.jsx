@@ -1,3 +1,4 @@
+import { chooseBookingDate } from './bookingTestHelpers.js'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { beforeEach, it, expect, vi } from 'vitest'
@@ -23,6 +24,8 @@ const slot = { id: 40, doctorScheduleId: 30, startTime: '08:00:00', endTime: '08
 const summary = { id: 30, doctorId: 20, doctorName: 'Bác sĩ An', workDate: '2026-12-10', isActive: true, totalSlots: 1, availableSlots: 1, bookedSlots: 0, blockedSlots: 0, expiredSlots: 0, rowVersion: 'AAAAAAAAAAE=' }
 beforeEach(() => {
   vi.clearAllMocks()
+  HTMLDialogElement.prototype.showModal=vi.fn(function(){this.setAttribute('open','')})
+  HTMLDialogElement.prototype.close=vi.fn(function(){this.removeAttribute('open')})
   scheduleService.doctor.detail.mockResolvedValue({ summary, timeSlots: [slot], note: 'Ghi chú cũ' })
   scheduleService.availableDates.mockResolvedValue([])
   scheduleService.availableSlots.mockResolvedValue([])
@@ -94,21 +97,22 @@ it('calendar fetches all server pages', async () => {
   expect(scheduleService.doctor.list).toHaveBeenCalledTimes(2)
 })
 it('availability shows empty state without booking controls', async () => {
-  render(<DoctorAvailability doctorId={20} />)
-  await screen.findByText('Hiện tại bác sĩ chưa có khung giờ khám còn trống.')
-  expect(screen.queryByRole('button', { name: /đặt lịch/i })).not.toBeInTheDocument()
+  render(<MemoryRouter><DoctorAvailability doctorId={20} /></MemoryRouter>)
+  await screen.findByText('Chưa có lịch khám trong ngày này')
+  expect(screen.getByRole('button', { name: 'GỬI YÊU CẦU ĐẶT LỊCH KHÁM' })).toBeDisabled()
 })
 it('availability shows dates and public time ranges', async () => {
-  const date = clinicToday()
+  const date = addDays(clinicToday(), 1)
   scheduleService.availableDates.mockResolvedValue([{ workDate: date, availableSlotCount: 1 }])
   scheduleService.availableSlots.mockResolvedValue([{ timeSlotId: 40, startTime: '08:00:00', endTime: '08:30:00' }])
-  render(<DoctorAvailability doctorId={20} />)
+  render(<MemoryRouter><DoctorAvailability doctorId={20} /></MemoryRouter>)
+  chooseBookingDate(date)
   await screen.findByText('08:00–08:30')
   expect(scheduleService.availableSlots).toHaveBeenCalledWith(20, date, expect.any(AbortSignal))
 })
 it('availability renders API errors', async () => {
-  scheduleService.availableDates.mockRejectedValue(new Error('Không tải được lịch'))
-  render(<DoctorAvailability doctorId={20} />)
+  scheduleService.availableSlots.mockRejectedValue(new Error('Không tải được lịch'))
+  render(<MemoryRouter><DoctorAvailability doctorId={20} /></MemoryRouter>)
   expect(await screen.findByRole('alert')).toHaveTextContent('Không tải được lịch')
 })
 it('detail sends current row version and keeps note on 409 without retry', async () => {
@@ -124,15 +128,15 @@ it('detail sends current row version and keeps note on 409 without retry', async
 function SwitchingAvailability() { const [doctor, setDoctor] = useState(20); return <><button onClick={() => setDoctor(21)}>Đổi bác sĩ</button><DoctorAvailability key={doctor} doctorId={doctor} /></> }
 it('obsolete availability request is aborted when doctor changes', async () => {
   let signal
-  scheduleService.availableDates.mockImplementation((id, q, s) => { if (id === 20) { signal = s; return new Promise(() => {}) } return Promise.resolve([]) })
-  render(<SwitchingAvailability />)
+  scheduleService.availableSlots.mockImplementation((id, q, s) => { if (id === 20) { signal = s; return new Promise(() => {}) } return Promise.resolve([]) })
+  render(<MemoryRouter><SwitchingAvailability /></MemoryRouter>)
   fireEvent.click(screen.getByText('Đổi bác sĩ'))
-  await screen.findByText('Hiện tại bác sĩ chưa có khung giờ khám còn trống.')
+  await screen.findByText('Chưa có lịch khám trong ngày này')
   expect(signal.aborted).toBe(true)
 })
 it('public doctor detail integrates availability only after profile loads', async () => {
   doctorService.detail.mockResolvedValue({ doctorId: 20, fullName: 'Bác sĩ An', specialties: [], consultationFee: 200000, experienceYears: 5 })
   render(<MemoryRouter initialEntries={['/doctors/20']}><Routes><Route path="/doctors/:id" element={<DoctorDetailPage />} /></Routes></MemoryRouter>)
   expect(await screen.findByRole('heading', { name: 'Lịch khám' })).toBeVisible()
-  await screen.findByText('Hiện tại bác sĩ chưa có khung giờ khám còn trống.')
+  await screen.findByText('Chưa có lịch khám trong ngày này')
 })

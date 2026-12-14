@@ -7,6 +7,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
+        services.AddScoped<IDashboardService,Services.Dashboard.DashboardService>();
         services.AddScoped<IAuditLogService,Services.Auditing.AuditLogService>();
         services.AddScoped<Interfaces.Chat.IChatAuthorizationService,Services.Chat.ChatAuthorizationService>();
         services.AddScoped<Interfaces.Chat.IConversationService,Services.Chat.ConversationService>();

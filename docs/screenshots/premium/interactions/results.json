@@ -1,0 +1,88 @@
+{
+  "phase": "interactions",
+  "mode": "ALL API/AUTH/HUB MOCKED",
+  "results": [],
+  "interactionChecks": [
+    {
+      "role": "Guest",
+      "action": "FAQ opens",
+      "passed": true
+    },
+    {
+      "role": "Guest",
+      "action": "Mobile menu Escape",
+      "passed": true
+    },
+    {
+      "role": "Guest",
+      "action": "Filter drawer Escape",
+      "passed": true
+    },
+    {
+      "role": "Guest",
+      "action": "Doctor CTA scrolls to real availability",
+      "passed": true
+    },
+    {
+      "role": "Patient",
+      "action": "Sidebar collapse/expand",
+      "passed": true
+    },
+    {
+      "role": "Patient",
+      "action": "Workspace drawer Escape",
+      "passed": true
+    },
+    {
+      "role": "Patient",
+      "action": "Account dropdown Escape",
+      "passed": true
+    },
+    {
+      "role": "Patient",
+      "action": "Notification mobile bounds and Escape",
+      "passed": true
+    },
+    {
+      "role": "Doctor",
+      "action": "Sidebar collapse/expand",
+      "passed": true
+    },
+    {
+      "role": "Doctor",
+      "action": "Workspace drawer Escape",
+      "passed": true
+    },
+    {
+      "role": "Doctor",
+      "action": "Account dropdown Escape",
+      "passed": true
+    },
+    {
+      "role": "Doctor",
+      "action": "Notification mobile bounds and Escape",
+      "passed": true
+    },
+    {
+      "role": "Admin",
+      "action": "Sidebar collapse/expand",
+      "passed": true
+    },
+    {
+      "role": "Admin",
+      "action": "Workspace drawer Escape",
+      "passed": true
+    },
+    {
+      "role": "Admin",
+      "action": "Account dropdown Escape",
+      "passed": true
+    },
+    {
+      "role": "Admin",
+      "action": "Notification mobile bounds and Escape",
+      "passed": true
+    }
+  ],
+  "failures": []
+}

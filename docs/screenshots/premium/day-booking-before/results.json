@@ -1,0 +1,30 @@
+{
+  "phase": "day-booking-before",
+  "mode": "ALL API/AUTH/HUB MOCKED",
+  "results": [
+    {
+      "role": "Patient",
+      "path": "/booking/1",
+      "actualPath": "/booking/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đặt lịch khám",
+      "body": 990,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/booking/1",
+      "actualPath": "/booking/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đặt lịch khám",
+      "body": 1159,
+      "errors": []
+    }
+  ],
+  "interactionChecks": [],
+  "failures": []
+}

@@ -71,6 +71,9 @@ if (args.Contains("--bootstrap-admin", StringComparer.Ordinal))
 }
 if(!app.Services.GetRequiredService<BookingCare.Application.Options.AuditOptions>().Enabled)
     app.Logger.LogWarning("Audit is explicitly disabled; business and security events will not be persisted.");
+if(app.Services.GetRequiredService<BookingCare.Application.Options.AuditOptions>() is {Enabled:true} auditConfiguration &&
+    (!auditConfiguration.AuditAuthenticationEvents||!auditConfiguration.AuditSecurityEvents))
+    app.Logger.LogWarning("An audit event category is explicitly disabled in server configuration.");
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseMiddleware<AuditContextMiddleware>();
 app.UseMiddleware<BookingCare.API.Realtime.NotificationHubSecurityMiddleware>();

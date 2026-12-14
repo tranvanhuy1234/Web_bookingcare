@@ -149,3 +149,19 @@ GUID sender+clientMessageId unique, retry không tạo tin/notice lần hai, sau
 Archive/mute chỉ member hiện tại, idempotent; tin mới bỏ archive người nhận. Mute giữ live chat/unread, không notice mới hoặc backfill. NewMessage7 generic reference Conversation/emailNotRequired trong cùng transaction, không PHI payload.
 
 PDF bị từ chối; ảnh5MB decode+reencode, TXT/DOCX/XLSX10MB hạn chế cấu trúc; storage private/authorized streaming. Presence một instance, nhiều tab/session hiện hành, typing có timeout; trạng thái kết nối không có nghĩa sẵn sàng khám. Xem sáu thiết kế Chat và báo cáo Phase12Report.md cho giới hạn/kiểm chứng.
+
+
+## Audit Log — giai đoạn 13
+
+Chỉ Admin hiện hành đọc list/detail; không API tạo/sửa/xóa/export. Actor là người thực hiện, EntityId là tài nguyên bị thay đổi. Snapshot chỉ field allowlist, dữ liệu cá nhân/Review chỉ tên trường đổi; không password/token/medicalreason/Chat/filepath.
+
+Success audit cùng transaction nghiệp vụ, audit bắt buộc lỗi thì rollback. Business IsSuccess không giả HTTP200, StatusCode có thể null; không sửa log sau response. Failure được chọn ghi sau rollback qua tracker độc lập, lỗi ghi không biến kết quả auth thành thành công.
+
+Không audit mọi request/GET/poll/typing/receipt/message hoặc notification read/dispatch/retry. Correlation chung nhiều log không phải unique dedup. Không thay AppointmentStatusHistories, role/LastAdmin/Chat rules; không tự retention/xóa audit. Snapshot lịch sử được kiểm tra lại khi đọc. Xem AuditLogManagementDesign.md và AuditSecurityDesign.md.
+
+
+## Dashboard — giai đoạn 14
+
+Period statistics dùng ngày khám WorkDate inclusive, default30ngày/max366; không CreatedAt. Mọi7status là current state; Rescheduled và replacement là các Appointment records riêng. CompletionRate=Completed/Total, không là tỷ lệ chất lượng hoặc chỉ các lịch đã kết thúc.
+
+Doctor/Patient chỉ scope profile của mình; current account/role hợp lệ, profile inactive giữ quyền đọc lịch sử, Doctor deleted/missing profile bị chặn. Admin counts là hiện tại, không theo date filter. Today mọi trạng thái và upcomingPending/Confirmed chưa bắt đầu top5 độc lập period. Không payment/revenue giả. Công thức/giới hạn xem DashboardStatisticsDesign.md.

@@ -1,0 +1,295 @@
+{
+  "mode": "ALL API/AUTH/HUB MOCKED",
+  "results": [
+    {
+      "width": 360,
+      "path": "/",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "path": "/doctors?keyword=Minh",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "path": "/doctors/1",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "path": "/specialties",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "path": "/login",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "path": "/huong-dan",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "path": "/doctors?keyword=Minh",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "path": "/doctors/1",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "path": "/specialties",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "path": "/login",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "path": "/huong-dan",
+      "overflow": false
+    },
+    {
+      "mobileDrawerClosed": true
+    },
+    {
+      "width": 390,
+      "state": "empty",
+      "overflow": false,
+      "visible": true
+    },
+    {
+      "width": 390,
+      "state": "error",
+      "overflow": false,
+      "visible": true
+    },
+    {
+      "width": 390,
+      "state": "offline",
+      "overflow": false,
+      "visible": true
+    },
+    {
+      "width": 390,
+      "state": "404-refresh",
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "path": "/",
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "path": "/doctors?keyword=Minh",
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "path": "/doctors/1",
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "path": "/specialties",
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "path": "/login",
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "path": "/huong-dan",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "path": "/",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "path": "/doctors?keyword=Minh",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "path": "/doctors/1",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "path": "/specialties",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "path": "/login",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "path": "/huong-dan",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "path": "/",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "path": "/doctors?keyword=Minh",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "path": "/doctors/1",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "path": "/specialties",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "path": "/login",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "path": "/huong-dan",
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "path": "/",
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "path": "/doctors?keyword=Minh",
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "path": "/doctors/1",
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "path": "/specialties",
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "path": "/login",
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "path": "/huong-dan",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "path": "/doctors?keyword=Minh",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "path": "/doctors/1",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "path": "/specialties",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "path": "/login",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "path": "/huong-dan",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "state": "empty",
+      "overflow": false,
+      "visible": true
+    },
+    {
+      "width": 1440,
+      "state": "error",
+      "overflow": false,
+      "visible": true
+    },
+    {
+      "width": 1440,
+      "state": "offline",
+      "overflow": false,
+      "visible": true
+    },
+    {
+      "width": 1440,
+      "state": "404-refresh",
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "path": "/",
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "path": "/doctors?keyword=Minh",
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "path": "/doctors/1",
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "path": "/specialties",
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "path": "/login",
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "path": "/huong-dan",
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

@@ -1,3 +1,4 @@
+const InformationPage = lazy(() => import('../pages/public/InformationPage.jsx'))
 import { lazy, Suspense } from 'react'
 const ChatPage = lazy(() => import('../pages/chat/ChatPage.jsx'))
 import MyReviewsPage from '../pages/patient/MyReviewsPage.jsx'
@@ -7,8 +8,8 @@ import DoctorReviewDetailPage from '../pages/doctor/DoctorReviewDetailPage.jsx'
 import ManageReviewsPage from '../pages/admin/ManageReviewsPage.jsx'
 import AdminReviewDetailPage from '../pages/admin/AdminReviewDetailPage.jsx'
 import NotificationsPage from '../pages/account/NotificationsPage.jsx'
-import BookingPage from '../pages/patient/BookingPage.jsx'
-import BookingSuccessPage from '../pages/patient/BookingSuccessPage.jsx'
+const BookingPage = lazy(() => import('../pages/patient/BookingPage.jsx'))
+const BookingSuccessPage = lazy(() => import('../pages/patient/BookingSuccessPage.jsx'))
 import MyAppointmentsPage from '../pages/patient/MyAppointmentsPage.jsx'
 import PatientAppointmentDetailPage from '../pages/patient/PatientAppointmentDetailPage.jsx'
 import DoctorAppointmentsPage from '../pages/doctor/DoctorAppointmentsPage.jsx'
@@ -20,12 +21,12 @@ import DoctorScheduleDetailPage from '../pages/doctor/DoctorScheduleDetailPage.j
 import ManageSchedulesPage from '../pages/admin/ManageSchedulesPage.jsx'
 import AdminScheduleDetailPage from '../pages/admin/AdminScheduleDetailPage.jsx'
 import { Route, Routes } from 'react-router-dom'
-import SpecialtiesPage from '../pages/public/SpecialtiesPage.jsx'
-import SpecialtyDetailPage from '../pages/public/SpecialtyDetailPage.jsx'
+const SpecialtiesPage = lazy(() => import('../pages/public/SpecialtiesPage.jsx'))
+const SpecialtyDetailPage = lazy(() => import('../pages/public/SpecialtyDetailPage.jsx'))
 import ManageSpecialtiesPage from '../pages/admin/ManageSpecialtiesPage.jsx'
 import AdminSpecialtyDetailPage from '../pages/admin/AdminSpecialtyDetailPage.jsx'
-import DoctorsPage from '../pages/public/DoctorsPage.jsx'
-import DoctorDetailPage from '../pages/public/DoctorDetailPage.jsx'
+const DoctorsPage = lazy(() => import('../pages/public/DoctorsPage.jsx'))
+const DoctorDetailPage = lazy(() => import('../pages/public/DoctorDetailPage.jsx'))
 import ManageDoctorsPage from '../pages/admin/ManageDoctorsPage.jsx'
 import AdminDoctorDetailPage from '../pages/admin/AdminDoctorDetailPage.jsx'
 import ManagePatientsPage from '../pages/admin/ManagePatientsPage.jsx'
@@ -39,9 +40,9 @@ import AuthLayout from '../layouts/AuthLayout.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
 import PublicRoute from './PublicRoute.jsx'
 import RoleRoute from './RoleRoute.jsx'
-import HomePage from '../pages/public/HomePage.jsx'
-import LoginPage from '../pages/public/LoginPage.jsx'
-import RegisterPage from '../pages/public/RegisterPage.jsx'
+const HomePage = lazy(() => import('../pages/public/HomePage.jsx'))
+const LoginPage = lazy(() => import('../pages/public/LoginPage.jsx'))
+const RegisterPage = lazy(() => import('../pages/public/RegisterPage.jsx'))
 import ForgotPasswordPage from '../pages/public/ForgotPasswordPage.jsx'
 import ResetPasswordPage from '../pages/public/ResetPasswordPage.jsx'
 import ChangePasswordPage from '../pages/account/ChangePasswordPage.jsx'
@@ -59,7 +60,7 @@ import AccountLayout from '../layouts/AccountLayout.jsx'
 const AuditLogPage = lazy(() => import('../pages/admin/AuditLogPage.jsx'))
 export default function AppRoutes() {
   return <Routes><Route element={<MainLayout />}>
-    <Route path="/" element={<HomePage />} /><Route path="/doctors" element={<DoctorsPage />} /><Route path="/doctors/:id" element={<DoctorDetailPage />} /><Route path="/specialties" element={<SpecialtiesPage />} /><Route path="/specialties/:slug" element={<SpecialtyDetailPage />} />
+    <Route path="/" element={<HomePage />} /><Route path="/huong-dan" element={<InformationPage />} /><Route path="/quyen-rieng-tu" element={<InformationPage />} /><Route path="/dieu-khoan" element={<InformationPage />} /><Route path="/doctors" element={<DoctorsPage />} /><Route path="/doctors/:id" element={<DoctorDetailPage />} /><Route path="/specialties" element={<SpecialtiesPage />} /><Route path="/specialties/:slug" element={<SpecialtyDetailPage />} />
     <Route element={<AuthLayout />}>
       <Route element={<PublicRoute />}><Route path="/login" element={<LoginPage />} /><Route path="/register" element={<RegisterPage />} /></Route>
       <Route path="/forgot-password" element={<ForgotPasswordPage />} /><Route path="/reset-password" element={<ResetPasswordPage />} />

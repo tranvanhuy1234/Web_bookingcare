@@ -1,0 +1,67 @@
+BOOKINGCARE — PHASE14 SAFE VERIFICATION
+Date 11/12/2026 GMT+7. Workspace D:\datlichkhambenh.
+User requested Phase14 without a separate detailed specification.
+Scope: role dashboards + appointment statistics based on existing repository architecture.
+No claim of an unspecified50-function prompt.
+
+Executed:
+dotnet build backend/BookingCare.sln --no-restore -c Release
+  PASS0warnings/0errors.
+dotnet test backend/BookingCare.Tests --no-build -c Release --logger "trx;LogFileName=Phase14Safe.trx"
+  PASS670/670, failed0, skipped0 WITH SAFE DEFAULT FILTER.
+  650UnitTestsnamespace +20existing metadata/DI;37new Dashboardcases.
+  SQLintegration excluded and always-Skip fixture retained.
+npm.cmd test -- --reporter=dot
+  PASS232/232,27files;17new Dashboard cases.
+  Existing ScheduleManagement fixture emits duplicateReactkey20 warning.
+npm.cmd run build
+  PASS. Base496.84kB/gzip140.76, Dashboardlazy9.33/3.45, CSS22.68/5.76.
+  No artificial chunk warning threshold increase.
+npm.cmd run lint
+  PASS0warnings.
+dotnet ef migrations has-pending-model-changes --project backend/BookingCare.Infrastructure --startup-project backend/BookingCare.API --no-build --configuration Release
+  No changes have been made to the model since the last migration.
+Protected18baseline migration/designer/snapshot/SQL hashes unchanged.
+
+Tests cover:
+  Currentaccount/role/profile guard, own-profile SQL scope, no client profile selectors;
+  Admin-only counts, historical records and inactive-profile read;
+  clinic day/default30days, inclusive1/366days, reversed/367days/boundaries/group validation;
+  seven status zero fill, completion ratio denominator, daily zeros/monthly sums;
+  actual production scoped aggregate GROUPBY/COUNT/order/TOP queries via ToQueryString without SQL;
+  top5upcoming minimal projection and endpoint policies;
+  services auth GET/filter/cancellation, controlled Apply/preset/filter,
+  charts/table accessibility, zero/error/retry, late response and account cleanup.
+
+Temporary host localhost5002:
+  Development; Audit__Enabled=false EXPLICIT PROCESS-ONLY override,
+  Notification__EnableHostedWorkers=false, Notification__EnableEmailNotifications=false.
+  Source default Audit remains true.
+  Swagger exactly3Dashboard GET operations:
+  /api/admin/dashboard ->401 without token
+  /api/doctor/dashboard ->401 without token
+  /api/patient/dashboard ->401 without token
+  /api/health Healthy.
+  No login/refresh/account/appointment/audit writes.
+  Temporary host stopped, existing Vite retained.
+
+SQL READ ONLY using Windows identity:
+  19business tables excluding existing sysdiagrams/__EFMigrationsHistory.
+  8migrations, AuditLogs0, Appointments0, Messages0.
+  No migration/seed/schema/index/column/data writes.
+  No testDB/container/backup/SQLite/package/browser install.
+  No cleanup of old databases/private storage/dependencies/logs/artifacts.
+
+node scripts/Preview-DashboardUI.mjs
+  ALL API/AUTH/HUB MOCKED, no real sessions/SQL/SMTP/audit writes.
+  Admin/Doctor/Patient dashboards PASS, current-counts visible onlyAdmin.
+  Filter7days requests3, upcoming links role-correct.
+  All3roles mobile390x844 and desktop1440x900 overflowfalse; runtimeErrors[].
+  Dashboard requests GET only.
+
+NOT VERIFIED:
+  Real authenticated HTTP/fullstack/ownership against populated SQL data;
+  actual aggregate correctness on populated dataset, load and concurrent snapshot consistency.
+  Several sequential SELECTs are not one atomic snapshot.
+  No payment/revenue claim, export/cache/worker/realtime statistics.
+Stop after14; Phase15 not implemented.

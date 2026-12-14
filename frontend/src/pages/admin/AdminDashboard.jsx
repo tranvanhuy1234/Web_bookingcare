@@ -1,3 +1,3 @@
-import RoleDashboard from '../account/RoleDashboard.jsx'
-import { Link } from 'react-router-dom'
-export default function AdminDashboard() { return <><RoleDashboard role="Admin" /><Link to="/admin/users">Quản lý người dùng</Link></> }
+import { lazy, Suspense } from 'react'
+const DashboardPage = lazy(() => import('../../components/dashboard/DashboardPage.jsx'))
+export default function AdminDashboard() { return <Suspense fallback={<p role="status">Đang tải tổng quan…</p>}><DashboardPage role="admin" /></Suspense> }

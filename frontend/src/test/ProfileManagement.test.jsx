@@ -13,9 +13,10 @@ vi.mock('../services/doctorService.js', () => ({ doctorService: { create: vi.fn(
 vi.mock('../services/patientService.js', () => ({ patientService: { create: vi.fn(), fromUser: vi.fn(), update: vi.fn() } }))
 vi.mock('../hooks/useSpecialties.js', () => ({ useSpecialties: () => ({ query: { keyword: '' }, result: { items: [{ id: 1, name: 'Tim mạch' }], totalCount: 1, pageNumber: 1, totalPages: 1 }, change: vi.fn(), loading: false }) }))
 function dialog() { HTMLDialogElement.prototype.showModal = vi.fn(function () { this.setAttribute('open', '') }); HTMLDialogElement.prototype.close = vi.fn() }
-it('doctor card renders only public fields and links without booking actions', () => {
+it('doctor card exposes public profile and availability links without creating bookings', () => {
   render(<MemoryRouter><DoctorCard doctor={{ doctorId: 7, fullName: 'Bác sĩ An', qualification: 'BS', experienceYears: 5, consultationFee: 100000, primarySpecialty: { name: 'Tim mạch' } }} /></MemoryRouter>)
-  expect(screen.getByRole('link')).toHaveAttribute('href', '/doctors/7')
+  expect(screen.getByRole('link', { name: 'Xem bác sĩ' })).toHaveAttribute('href', '/doctors/7')
+  expect(screen.getByRole('link', { name: 'Chọn lịch khám' })).toHaveAttribute('href', '/doctors/7#lich-kham')
   expect(screen.getByText(/5 năm kinh nghiệm/)).toBeVisible()
   expect(screen.queryByRole('button', { name: /đặt lịch/i })).not.toBeInTheDocument()
 })

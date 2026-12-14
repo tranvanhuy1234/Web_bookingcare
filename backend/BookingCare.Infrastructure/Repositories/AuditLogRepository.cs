@@ -36,8 +36,14 @@ public sealed class AuditLogRepository(AppDbContext context) : AppendRepository<
             a.Action,a.EntityName,a.EntityId,a.IsSuccess,a.HttpMethod,a.StatusCode,a.CorrelationId,a.CreatedAt)).ToListAsync(ct);
         return new(items,pagination,total);
     }
+    private static readonly System.Linq.Expressions.Expression<Func<AuditLog,BookingCare.Application.DTOs.AuditLogs.AuditLogRow>> DetailProjection=
+        a=>new(new AuditLog{Id=a.Id,UserId=a.UserId,Action=a.Action,EntityName=a.EntityName,EntityId=a.EntityId,
+            OldValues=a.OldValues==null?null:a.OldValues.Length>16384?"{\"_omitted\":true}":a.OldValues,
+            NewValues=a.NewValues==null?null:a.NewValues.Length>16384?"{\"_omitted\":true}":a.NewValues,
+            IpAddress=a.IpAddress,UserAgent=a.UserAgent,RequestPath=a.RequestPath,HttpMethod=a.HttpMethod,StatusCode=a.StatusCode,
+            IsSuccess=a.IsSuccess,CorrelationId=a.CorrelationId,CreatedAt=a.CreatedAt},a.User==null?null:a.User.FullName,a.User!=null&&a.User.IsDeleted);
     public Task<BookingCare.Application.DTOs.AuditLogs.AuditLogRow?> GetManagementDetailAsync(long id,CancellationToken ct=default)=>
-        Context.AuditLogs.AsNoTracking().Where(a=>a.Id==id).Select(a=>new BookingCare.Application.DTOs.AuditLogs.AuditLogRow(a,a.User==null?null:a.User.FullName,a.User!=null&&a.User.IsDeleted)).SingleOrDefaultAsync(ct);
+        Context.AuditLogs.AsNoTracking().Where(a=>a.Id==id).Select(DetailProjection).SingleOrDefaultAsync(ct);
     public Task<PagedResult<AuditLog>> GetByCorrelationIdAsync(string correlationId,PaginationParams pagination,CancellationToken ct=default)=>
         SearchAsync(new(pagination,CorrelationId:correlationId),ct);
     public Task<PagedResult<AuditLog>> GetByUserIdAsync(int userId, PaginationParams pagination, CancellationToken cancellationToken = default) =>

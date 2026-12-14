@@ -1,3 +1,4 @@
+import Icon from '../ui/Icon.jsx'
 import AttachmentPicker from './AttachmentPicker.jsx'
 import { useRef, useState } from 'react'
 import { useChat } from '../../hooks/useChat.js'
@@ -20,6 +21,6 @@ export default function MessageComposer({ reply, onCancelReply }) {
     <label>Tin nhắn<textarea value={content} maxLength={4000} disabled={Boolean(file)} onChange={e => { setContent(e.target.value); c.typingInput() }} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && !e.isComposing) { e.preventDefault(); send() } }} placeholder="Nhập tin nhắn; Shift+Enter để xuống dòng" /></label><small>{content.length}/4000 ký tự</small>
     <AttachmentPicker pickerRef={pickerRef} file={file} onError={setError} onChoose={chosen => { setFile(chosen); if (chosen) setContent('') }} />
     <small>Ảnh ≤5 MB, tài liệu ≤10 MB. PDF, macro, liên kết ngoài hoặc thành phần Office phức tạp bị từ chối. Không gửi thông tin sức khỏe nhạy cảm khi không cần thiết.</small>
-    {error && <p role="alert">{error}</p>}<button type="submit">Gửi tin nhắn</button>
+    {error && <p role="alert">{error}</p>}<button type="submit"><Icon name="arrow" size={18} />Gửi tin nhắn</button>
   </form>
 }

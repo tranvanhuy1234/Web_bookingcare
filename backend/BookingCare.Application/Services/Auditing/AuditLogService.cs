@@ -19,8 +19,9 @@ public sealed class AuditLogService(IAuditLogRepository logs,UserManagementGuard
         await guard.AdminAsync(ct);
         if(query.UserId<=0||new[]{query.Keyword,query.Action,query.EntityName,query.EntityId,query.CorrelationId}.Any(s=>s?.Length>100||s?.Any(char.IsControl)==true))throw Bad();
         var direction=query.SortDirection?.ToLowerInvariant();if(direction is not ("asc" or "desc"))throw Bad("INVALID_SORT_DIRECTION");
-        if(query.PageSize<1||query.PageSize>options.MaxPageSize)throw Bad("INVALID_PAGE_SIZE");
-        PaginationParams pagination;try{pagination=new(query.PageNumber,query.PageSize);}catch(ArgumentOutOfRangeException){throw Bad();}
+        var pageSize=query.PageSize??options.DefaultPageSize;
+        if(pageSize<1||pageSize>options.MaxPageSize)throw Bad("INVALID_PAGE_SIZE");
+        PaginationParams pagination;try{pagination=new(query.PageNumber,pageSize);}catch(ArgumentOutOfRangeException){throw Bad();}
         if(query.FromDate==DateOnly.MinValue||query.ToDate==DateOnly.MaxValue||query.FromDate>query.ToDate)throw Bad("INVALID_DATE_RANGE");
         // Clinic civil-day range is UTC+7, independent of host timezone. Vietnam has no DST.
         DateTime? Utc(DateOnly? d)=>d.HasValue?DateTime.SpecifyKind(d.Value.ToDateTime(TimeOnly.MinValue),DateTimeKind.Utc).AddHours(-7):null;

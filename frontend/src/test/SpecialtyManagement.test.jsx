@@ -18,6 +18,8 @@ it('public card links by slug and handles failed images without invented counts'
   expect(screen.getByRole('link')).toHaveAttribute('href', '/specialties/tim-mach')
   expect(screen.getByText('0 bác sĩ đang hoạt động')).toBeVisible()
   fireEvent.error(screen.getByAltText('Tim mạch'))
+  expect(screen.getByLabelText('Ảnh minh họa chuyên khoa')).toBeVisible()
+  fireEvent.error(screen.getByAltText('Tim mạch — ảnh minh họa'))
   expect(screen.getByLabelText('Chưa có hình ảnh')).toBeVisible()
 })
 it.each([

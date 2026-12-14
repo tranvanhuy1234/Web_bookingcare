@@ -1,0 +1,1164 @@
+{
+  "phase": "before",
+  "mode": "ALL API/AUTH/HUB MOCKED",
+  "results": [
+    {
+      "role": "Guest",
+      "path": "/",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,chủ động mỗi ngày.",
+      "body": 2903,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/doctors",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đội ngũ bác sĩ",
+      "body": 1218,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/doctors/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Bác sĩ Minh Anh · Minh họa",
+      "body": 1616,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/specialties",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chuyên khoa khám bệnh",
+      "body": 1123,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/specialties/noi-tong-quat",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Nội tổng quát",
+      "body": 1373,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/login",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 684,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/register",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 1045,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/forgot-password",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 802,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/reset-password",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 748,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/huong-dan",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Hướng dẫn đặt khám",
+      "body": 1560,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/quyen-rieng-tu",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Thông tin về quyền riêng tư",
+      "body": 1253,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/dieu-khoan",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Điều kiện sử dụng",
+      "body": 1241,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/403",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "403 · Không đủ quyền truy cập",
+      "body": 761,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/not-found",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Không tìm thấy trang",
+      "body": 700,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,chủ động mỗi ngày.",
+      "body": 3015,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/doctors",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đội ngũ bác sĩ",
+      "body": 1548,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/doctors/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Bác sĩ Minh Anh · Minh họa",
+      "body": 1728,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/specialties",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chuyên khoa khám bệnh",
+      "body": 1235,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/specialties/noi-tong-quat",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Nội tổng quát",
+      "body": 1485,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/login",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 1112,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/register",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 1326,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/forgot-password",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 1084,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/reset-password",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 1030,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/huong-dan",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Hướng dẫn đặt khám",
+      "body": 1672,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/quyen-rieng-tu",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Thông tin về quyền riêng tư",
+      "body": 1365,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/dieu-khoan",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Điều kiện sử dụng",
+      "body": 1353,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/403",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "403 · Không đủ quyền truy cập",
+      "body": 873,
+      "errors": []
+    },
+    {
+      "role": "Guest",
+      "path": "/not-found",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Không tìm thấy trang",
+      "body": 812,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Tổng quan lịch hẹn của tôi",
+      "body": 1944,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient/appointments",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Lịch khám của tôi",
+      "body": 1132,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient/appointments/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết lịch hẹn",
+      "body": 1171,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient/reviews",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đánh giá của tôi",
+      "body": 1162,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient/reviews/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết đánh giá",
+      "body": 971,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient/profile",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Người dùng minh họa",
+      "body": 961,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/booking/1",
+      "width": 390,
+      "overflow": true,
+      "brokenImages": [],
+      "heading": "Đặt lịch khám",
+      "body": 998,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/booking/success/1",
+      "width": 390,
+      "overflow": true,
+      "brokenImages": [],
+      "heading": "Đã tạo lịch hẹn",
+      "body": 1261,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/account/profile",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 831,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/account/change-password",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đổi mật khẩu",
+      "body": 927,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/account/sessions",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Phiên đăng nhập",
+      "body": 812,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/notifications",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Invalid time value"
+      ]
+    },
+    {
+      "role": "Patient",
+      "path": "/chat",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Tin nhắn",
+      "body": 892,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/chat/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Tin nhắn",
+      "body": 1070,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Tổng quan lịch hẹn của tôi",
+      "body": 2138,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient/appointments",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Lịch khám của tôi",
+      "body": 1326,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient/appointments/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết lịch hẹn",
+      "body": 1365,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient/reviews",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đánh giá của tôi",
+      "body": 1356,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient/reviews/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết đánh giá",
+      "body": 1165,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/patient/profile",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Người dùng minh họa",
+      "body": 1155,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/booking/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đặt lịch khám",
+      "body": 1141,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/booking/success/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đã tạo lịch hẹn",
+      "body": 1404,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/account/profile",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chăm sóc sức khỏe,bắt đầu từ kết nối.",
+      "body": 1112,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/account/change-password",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đổi mật khẩu",
+      "body": 1064,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/account/sessions",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Phiên đăng nhập",
+      "body": 949,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/notifications",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Invalid time value"
+      ]
+    },
+    {
+      "role": "Patient",
+      "path": "/chat",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Tin nhắn",
+      "body": 1079,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/chat/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Tin nhắn",
+      "body": 1423,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Tổng quan lịch khám của tôi",
+      "body": 1936,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/appointments",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý lịch khám",
+      "body": 1196,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/appointments/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết lịch hẹn",
+      "body": 1165,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/reviews",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đánh giá dành cho tôi",
+      "body": 1186,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/reviews/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết đánh giá",
+      "body": 847,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/profile",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Bác sĩ Minh Anh · Minh họa",
+      "body": 988,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/schedules",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Lịch làm việc của tôi",
+      "body": 945,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/schedules/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'toLowerCase')"
+      ]
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Tổng quan lịch khám của tôi",
+      "body": 2138,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/appointments",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý lịch khám",
+      "body": 1398,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/appointments/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết lịch hẹn",
+      "body": 1367,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/reviews",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Đánh giá dành cho tôi",
+      "body": 1388,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/reviews/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết đánh giá",
+      "body": 1049,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/profile",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Bác sĩ Minh Anh · Minh họa",
+      "body": 1190,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/schedules",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Lịch làm việc của tôi",
+      "body": 1147,
+      "errors": []
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/schedules/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'toLowerCase')"
+      ]
+    },
+    {
+      "role": "Admin",
+      "path": "/admin",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Tổng quan hệ thống",
+      "body": 2059,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/appointments",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý lịch hẹn",
+      "body": 1555,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/appointments/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết lịch hẹn",
+      "body": 1166,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/reviews",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'id')"
+      ]
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/reviews/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết đánh giá",
+      "body": 1033,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/schedules",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý lịch làm việc",
+      "body": 1275,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/schedules/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'toLowerCase')"
+      ]
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/users",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý người dùng",
+      "body": 1156,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/users/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Người dùng minh họa",
+      "body": 932,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/doctors",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý bác sĩ",
+      "body": 1467,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/doctors/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Bác sĩ Minh Anh · Minh họa",
+      "body": 1129,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/patients",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý bệnh nhân",
+      "body": 1102,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/patients/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Người dùng minh họa",
+      "body": 1029,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/specialties",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý chuyên khoa",
+      "body": 1366,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/specialties/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Nội tổng quát",
+      "body": 1082,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/audit-logs",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Nhật ký hoạt động",
+      "body": 1319,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Tổng quan hệ thống",
+      "body": 2280,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/appointments",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý lịch hẹn",
+      "body": 1776,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/appointments/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết lịch hẹn",
+      "body": 1387,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/reviews",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'id')"
+      ]
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/reviews/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Chi tiết đánh giá",
+      "body": 1254,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/schedules",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý lịch làm việc",
+      "body": 1496,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/schedules/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'toLowerCase')"
+      ]
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/users",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý người dùng",
+      "body": 1377,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/users/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Người dùng minh họa",
+      "body": 1153,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/doctors",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý bác sĩ",
+      "body": 1688,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/doctors/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Bác sĩ Minh Anh · Minh họa",
+      "body": 1350,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/patients",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý bệnh nhân",
+      "body": 1323,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/patients/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Người dùng minh họa",
+      "body": 1250,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/specialties",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Quản lý chuyên khoa",
+      "body": 1587,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/specialties/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Nội tổng quát",
+      "body": 1303,
+      "errors": []
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/audit-logs",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "heading": "Nhật ký hoạt động",
+      "body": 1540,
+      "errors": []
+    }
+  ],
+  "failures": [
+    {
+      "role": "Patient",
+      "path": "/booking/1",
+      "width": 390,
+      "overflow": true,
+      "brokenImages": [],
+      "heading": "Đặt lịch khám",
+      "body": 998,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/booking/success/1",
+      "width": 390,
+      "overflow": true,
+      "brokenImages": [],
+      "heading": "Đã tạo lịch hẹn",
+      "body": 1261,
+      "errors": []
+    },
+    {
+      "role": "Patient",
+      "path": "/notifications",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Invalid time value"
+      ]
+    },
+    {
+      "role": "Patient",
+      "path": "/notifications",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Invalid time value"
+      ]
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/schedules/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'toLowerCase')"
+      ]
+    },
+    {
+      "role": "Doctor",
+      "path": "/doctor/schedules/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'toLowerCase')"
+      ]
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/reviews",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'id')"
+      ]
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/schedules/1",
+      "width": 390,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'toLowerCase')"
+      ]
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/reviews",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'id')"
+      ]
+    },
+    {
+      "role": "Admin",
+      "path": "/admin/schedules/1",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": [],
+      "body": 0,
+      "errors": [
+        "Cannot read properties of undefined (reading 'toLowerCase')"
+      ]
+    }
+  ]
+}

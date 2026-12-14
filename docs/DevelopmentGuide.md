@@ -171,3 +171,21 @@ Cổng backend/frontend giữ cấu hình hiện có (launchSettings.json, vite.
 Patient/Doctor vào Appointment detail, eligibility là readonly, click mới tạo/mở Chat. /chat dùng REST khi Hub mất kết nối, có nút đồng bộ; pending là RAM và mất khi rời conversation/logout. PDF/Office phức tạp không hỗ trợ, không expose storage bằng static middleware. Không log content/file path/JWT, không dùng JWT queryREST/img.
 
 An toàn mặc định: dotnet build/test Release theo TestingGuide; frontend npm.cmd test/build/lint. Nếu preview UI, node scripts/Preview-ChatUI.mjs mock mọi API/hub/auth. Xem ChatManagementAPI.md và Phase12Report.md để phân biệt kết quả fake với fullstack. Chưa triển khai Audit Log.
+
+
+## Phát triển Audit — giai đoạn 13
+
+Audit mặc định bật trong appsettings, không migration/seed; các thao tác auth/mutation và một số denied request có thể ghi AuditLogs. Dùng account Admin hiện có và dữ liệu được phép để xem /admin/audit-logs; không tạo account thử hoặc brute-force login để test.
+
+Run backend launchprofilehttp5000, frontend Vite5173. Audit có hai GET Admin, filter/page server, detail theo click và Correlation filter. Tên actor là hiện tại, StatusCode null khác kết quả nghiệp vụ, JSON nhạy cảm đã được lọc.
+
+Nếu cần smoke chỉ đọc trên mainDB, đặt Audit__Enabled=false riêng terminal/tiến trình kiểm tra, worker/emailfalse, báo rõ audit persistence không được kiểm chứng; không đổi mặc định source hoặc bỏ interceptor để che lỗi. Không thực hiện thay đổi dữ liệu với audit tắt như một cách vượt bảo đảm. Xem AuditLogAPI.md/Phase13Report.md.
+
+Kiểm thử: dotnet test backend/BookingCare.Tests --no-build -c Release; frontend npm.cmd test/build/lint. Không chạy SQLintegration/E2E cũ. Dừng13, chưa Dashboard & Statistics.
+
+
+## Dashboard — giai đoạn 14
+
+Giữ backend5000/frontend5173. Account của từng role mở /admin, /doctor hoặc /patient. Dữ liệu từ ba GET Dashboard, lọc theo ngày khám, Apply/presets, daily/monthly và table alternative. Doctor/Patient cần profile của chính account, không có selector xem người khác.
+
+Khi data0 hiển thị empty state, không seed/demo tự động. Không chạy login hoặc deniedAdminGET với Audit bật như smoke chỉ đọc. Defaultaudittrue và worker/emailfalse giữ nguyên. Backend/frontend safe checks theo TestingGuide; không migration/package mới. Xem DashboardAPI.md/Phase14Report.md, chưa giai đoạn15.

@@ -1,0 +1,15 @@
+.dashboard-page{max-width:1280px;min-width:0;margin:1rem auto;padding:clamp(16px,3vw,32px)}
+.dashboard-filters{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end;background:#eff8f5;padding:1rem;border-radius:12px}
+.dashboard-filters label{display:flex;flex-direction:column;gap:.4rem;flex:1 1 170px;min-width:0}
+.dashboard-filters input,.dashboard-filters select{box-sizing:border-box;width:100%;min-width:0}
+.dashboard-filters>button{width:auto;margin:0}.dashboard-presets{display:flex;gap:.5rem;flex-wrap:wrap;flex-basis:100%}
+.dashboard-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1rem 0}
+.dashboard-metric{display:block;border:1px solid #cce3de;border-radius:12px;padding:1rem;background:#f6fcfa;min-width:0}
+.dashboard-metric h2,.dashboard-metric h3{font-size:.95rem;margin:0 0 .6rem;letter-spacing:0}.dashboard-metric strong{font-size:1.7rem;color:#12685c}
+.dashboard-chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:1rem;align-items:start}
+.dashboard-panel{min-width:0;border:1px solid #dcebe6;border-radius:12px;padding:1rem;margin:1rem 0}
+.dashboard-panel h2{font-size:1.2rem;letter-spacing:0}.dashboard-section-heading{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.dashboard-bars{max-height:340px;overflow:auto}.dashboard-bar-row{display:grid;grid-template-columns:minmax(80px,1fr) 2fr 45px;gap:.5rem;align-items:center;padding:.35rem 0;font-size:.85rem}
+.dashboard-bar-row>span{overflow-wrap:anywhere}.dashboard-bar-track{height:14px;background:#edf4f1;border-radius:5px}.dashboard-bar-track>div{background:#138b79;height:100%;border-radius:5px}
+.dashboard-panel .table-wrap{overflow-x:auto;max-width:100%}.dashboard-panel td,.dashboard-panel th{overflow-wrap:anywhere}.dashboard-actions{flex-wrap:wrap}
+@media(max-width:600px){.dashboard-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-page h1{font-size:1.7rem}.dashboard-metric{padding:.7rem}.dashboard-panel{padding:.7rem}}

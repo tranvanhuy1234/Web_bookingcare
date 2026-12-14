@@ -112,3 +112,19 @@ Mọi REST/Hub/delivery/download xác minh session, account/role/profile hiện 
 File ngoài public roots, tên random, no-overwrite, kiểm tra traversal/reparse, API stream có quyền/no-store/nosniff/attachment. Ảnh decode+PNG reencode; Office/XML/ZIP hạn chế; PDF bị từ chối vì không có parser tin cậy. Không antivirus/encryption-at-rest/quota/retention tự động. Filesystem TOCTOU cần ACL; chưa chứng minh bảo mật upload/filesystem thực. Unknown commit giữ file, không tự dọn; tombstone không thu hồi bản tải xuống.
 
 Frontend plaintext, BigInt stringIDs, no persistent private cache, abort/clear/stop/revoke khi đổi conversation/session/logout, một previewblob. Presence registry bounded một instance; revoke idle không tức thời, revalidate trước methods/delivery/presence/expiry. Hash version dưới khóa không tương đương RowVersion. Xem ChatFileStorageDesign.md/ChatSignalRDesign.md/ChatConcurrencyDesign.md. Không chứng nhận phù hợp dữ liệu y tế production.
+
+
+## Audit Log — giai đoạn 13
+
+AdminOnly policy, JWT/session và current account/role guard trước đọc; chỉ hai GET no-store. Field allowlist trên cả ghi/đọc, JSON bounded/depth/type-check; lịch sử không tin cậy không trả nguyên văn. EntityId bigint string, actor name hiện tại; không lộ User graph hoặc Chat/reviewtext.
+
+Server correlation TraceId/GUIDN, bỏ X-Correlation-ID từ client; IP từ Connection, không tin X-Forwarded-For tùy ý. UserAgent chỉ known product/version, không raw chuỗi tùy ý; path bỏ query/fragment và thay segment không được phép. Failure gate bounded có technical suppression count, không IDS.
+
+Success audit trong UoW transaction, failure dùng context mới sau rollback. Interceptor chống update/delete ở đường EF, không tamper-proof DBA/rawSQL. Không file log, sink/monitoring/worker/outbox hoặc retention tự động. Audit mặc định bật; smoke API riêng Audit__Enabled=false để tránh ghi mainDB. Chưa kiểm chứng SQL writes/transaction hoặc fullstack thực. Xem AuditSecurityDesign.md và Phase13Verification.txt.
+
+
+## Dashboard — giai đoạn 14
+
+Ba GET có role policy và current account/profile guard. Không nhận profile/user selector từ query. SQL lọc ownership trước GROUP BY/order/TOP; service loại Admin counts khỏi Doctor/Patient và UI không render vùng global cho role cá nhân.
+
+DTO tối thiểu, không reason/medical/PII/Chat, no-store/rate limit. Không persistent cache hoặc polling, account/sid đổi thì abort/clear. Không audit success mỗi lần xem; deniedAdmin request có thể ghi audit theo13 nên smoke riêng Audit__Enabled=false. Chưa authenticated/fullstack hoặc populatedSQLproof.

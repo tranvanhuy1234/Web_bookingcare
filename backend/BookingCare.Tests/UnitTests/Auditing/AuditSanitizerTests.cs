@@ -40,6 +40,13 @@ public sealed class AuditSanitizerTests
     }
     [Theory][InlineData("0")][InlineData("-1")][InlineData("secret-token")][InlineData("1?token=secret")][InlineData("9223372036854775808")]
     public void Entity_identity_is_numeric_or_defined_composite(string value)=>Assert.Null(sanitizer.EntityId(value));
+    [Fact]public void Decimal_extremes_and_nested_historical_data_do_not_escape_validation()
+    {
+        Assert.Equal("{}",sanitizer.Snapshot("Doctor","{\"ConsultationFee\":-79228162514264337593543950335}"));
+        Assert.Equal("{}",sanitizer.Snapshot("User","{\"IsActive\":{\"Password\":\"secret\"}}"));
+        var ua=sanitizer.UserAgent("Mozilla/5.0 Chrome/131.0.0.0 arbitrary-private-string token=secret");
+        Assert.Equal("Mozilla/5.0 Chrome/131.0.0.0",ua);
+    }
     [Fact]public void Composite_keys_and_bigint_are_lossless()
     {Assert.Equal("9007199254740993",sanitizer.EntityId("9007199254740993"));Assert.Equal("UserId:10|RoleId:2",sanitizer.EntityId("UserId:10|RoleId:2"));}
     [Fact]public void Request_metadata_never_trusts_query_path_values_or_credential_useragent()

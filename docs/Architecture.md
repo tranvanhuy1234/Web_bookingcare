@@ -1,4 +1,6 @@
-# Kiến trúc BookingCare — giai đoạn 4
+# Kiến trúc BookingCare
+
+Các mục giai đoạn cũ ghi lại kiến trúc tại thời điểm triển khai. Các phần Audit Log giai đoạn13 và Dashboard giai đoạn14 ở cuối là cập nhật mới nhất; quy tắc transaction của Audit vẫn áp dụng.
 
 BookingCare là monolith, một ASP.NET Core Web API và frontend React JavaScript. Giữ .NET 10, EF Core 10.0.15 và SQL Server.
 
@@ -132,3 +134,19 @@ ConversationService/MessageService điều phối qua repository/UoW có sẵn; 
 IChatFileStorageService/IChatAttachmentValidator/IChatPresenceService/IChatRealtimeSender là contract trung lập. Infrastructure xử lý private IO, Skia/OpenXML validation, SQL errors và bounded in-memory registry; API xử lý SignalR/stream/multipart. ChatNotice dùng NotificationCreator/template/dedup trong cùng transaction; email NotRequired.
 
 Không sửa Domain/entity/enum/schema/index/migrations. UoW thêm bằng chứng RollbackConfirmed cho compensation; CursorPagedResult nextCursor JSON string để không mất bigint. Frontend lazy shared provider theo user+sid, REST authority, GUID optimistic retry, bounded memory và cleanup. Xem ChatManagementDesign.md, ChatConcurrencyDesign.md và Phase12Report.md; chưa sang Audit Log.
+
+
+## Audit Log — giai đoạn 13
+
+AuditRequestContext trung lập qua accessor API; Correlation middleware đứng ngoài exception handler. Audit wrapper đứng ngoài authorization để thấy kết quả từ chối trước controller, nhưng actor được đọc lúc event tạo sau authentication.
+
+AuditSaveChangesInterceptor scoped dùng AuditEntryCollector và AuditEventBuffer để tránh vòng phụ thuộc DbContext/repository. Capture allowlist trước Save, resolve identity và FK sau Save; AuditLogWriter Add qua repository, UnitOfWork save audit trong cùng transaction. Save tự mở transaction nếu chưa có; existing transaction không nested/commit hộ. Commit chỉ flush explicit audit còn chờ khi không có business changes chưa lưu.
+
+AuditLogService phục vụ đúng hai GET Admin, server filtering/sort/page, safe DTO. FailureStore context/tracker độc lập sau rollback, không reuse business tracker lỗi. ILogger scope correlation, không file sink/Serilog/worker/outbox mới. Interceptor không sửa Domain/schema; append-only không bảo đảm DBA không chỉnh sửa. Xem AuditInterceptorDesign.md và Phase13Report.md.
+
+
+## Dashboard & Statistics — giai đoạn 14
+
+DashboardService kiểm tra current role/profile, điều phối IStatisticsRepository hiện có và fill bounded zero buckets/summary. Repository scope theo FK trước aggregate, GROUP BY/COUNT/projection/TOP ở SQL; giữ các phương thức cũ và không IQueryable ra Application. Không UoW/SaveChanges, schema/worker/cache hoặc dependency mới.
+
+Ba endpoint GET tách policy Admin/Doctor/Patient; profile ID lấy từ caller, không client. DashboardPage lazy dùng chung, hook state theo user+sid/role, abort stale request, charts CSS có table alternative. Các SELECT tuần tự không là snapshot transaction; xem DashboardStatisticsDesign.md và Phase14Report.md.

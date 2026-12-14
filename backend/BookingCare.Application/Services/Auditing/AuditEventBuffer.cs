@@ -15,7 +15,7 @@ public sealed class AuditEventBuffer(AuditOptions options):IAuditEventBuffer
     public string? Description(object entity)=>descriptions.GetValueOrDefault(entity);
     public void Stage(AuditEvent e)
     {
-        if(!options.Enabled||e.Action.StartsWith("Authentication.",StringComparison.Ordinal)&&!options.AuditAuthenticationEvents)return;
+        if(!options.Enabled||e.Action.StartsWith("Authentication.",StringComparison.Ordinal)&&!options.AuditAuthenticationEvents||e.Action.StartsWith("Security.",StringComparison.Ordinal)&&!options.AuditSecurityEvents)return;
         if(!AuditActions.All.Contains(e.Action))throw new ArgumentException("Unknown audit action.");
         if(pending.Count>=256)throw new InvalidOperationException("Audit operation limit exceeded.");
         pending.Add(e);
